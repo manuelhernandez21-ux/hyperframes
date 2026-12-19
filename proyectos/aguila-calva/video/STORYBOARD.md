@@ -1,6 +1,6 @@
 ---
 format: 1080x1920
-duration: 93s
+duration: 100s
 message: "El águila calva estuvo a punto de desaparecer; protegida, volvió a volar."
 arc: Gancho → Identidad → Anatomía → Hábitat → Caza → Nido → Declive y recuperación → Cierre
 audience: TikTok, público general hispanohablante
@@ -331,3 +331,17 @@ voice: Kokoro ef_dora, tono grave (Fase 5)
 - reads: "PROTEJAMOS LA VIDA SILVESTRE." (89.6-93.0s)
 - sound: resolución musical y la voz real del águila calva (NPS, dominio público)
 - asset: s23-paisaje (NPS Yellowstone, Lewis Lake, dominio público)
+
+## Frame 26: Sígueme y comparte (93.0-100.0s)
+
+- act: 9. Despedida
+- duration: 7.0s
+- poster: 96.5
+- transition_in: corte en empuje Z+
+- status: animated
+- scene: El águila mira a cámara y la cámara sigue entrando hacia su mirada. "Sígueme / para más" llega con la voz; los botones Seguir y Compartir aparecen con cada palabra. Tras la voz, unos 3 s de aire con el acorde final y fundido a negro.
+- voiceover: "Sígueme para más, y comparte este video."
+- voiceover_window: 93.45-95.84
+- reads: "SÍGUEME PARA MÁS" · [+ Seguir] [Compartir]
+- sound: cuerdas y arpa suaves bajo la voz; acorde final de re mayor que se abre a 96.2 s y se apaga hacia 100 s
+- asset: s08-ojos (reutilizada)

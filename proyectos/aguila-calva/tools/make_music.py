@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Música original del documental (93 s), escrita como MIDI e interpretada con FluidSynth y el
+"""Música original del documental (100 s), escrita como MIDI e interpretada con FluidSynth y el
 soundfont FluidR3_GM (licencia MIT). Cada sección sigue el arco del guion, en segundos de la película.
 
 Uso: python tools/make_music.py   (necesita mido y fluidsynth; escribe video/assets/audio/musica.wav)
@@ -14,7 +14,7 @@ OUT = os.path.join(ROOT, "assets", "audio")
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 BPM, TPB = 72, 480
 SPB = 60 / BPM  # segundos por pulso
-END = 93.0
+END = 100.0
 
 
 def tick(s):
@@ -179,7 +179,7 @@ ramp("pad", [(76.5, 76), (81.9, 118)])
 ramp("horn", [(76.5, 74), (81.9, 112)])
 ramp("cello", [(76.5, 80), (81.9, 110)])
 
-# ---- 7. Cierre (82-93): re mayor; tema de trompa; acorde final que se apaga
+# ---- 7. Cierre (82-93): re mayor; tema de trompa; acorde final que se sostiene
 t = 82.0
 for c, d in [("D", 2.75), ("G", 2.75), ("A", 2.1), ("D", 93.0 - 89.6)]:
     chord(t, d, c, v=66)
@@ -192,12 +192,25 @@ n("choir", 89.6, 3.4, 66, 56)
 n("vln", 89.6, 3.4, 78, 56)
 n("timp", 82.0, 0.8, 38, 92)
 n("timp", 89.6, 1.0, 38, 84)
-ramp("pad", [(82.0, 100), (89.4, 96), (90.2, 112), (91.2, 104), (93.0, 0)])
-ramp("horn", [(82.0, 96), (91.0, 100), (93.0, 0)])
-ramp("harp", [(82.0, 90), (91.0, 90), (93.0, 0)])
-ramp("choir", [(89.6, 80), (91.0, 96), (93.0, 0)])
-ramp("vln", [(89.6, 70), (91.0, 96), (93.0, 0)])
-ramp("bass", [(0, 100), (91.0, 100), (93.0, 0)])
+
+# ---- 8. Despedida (93-100): bajo la invitación, cuerdas y arpa suaves (D - G);
+#         cuando termina la voz, el acorde final se abre y se apaga sin prisa
+chord(93.0, 1.6, "D", v=50)
+arpeggio(93.0, 1.6, "D", SPB / 2, v=40)
+chord(94.6, 1.6, "G", v=50)
+arpeggio(94.6, 1.6, "G", SPB / 2, v=40)
+chord(96.2, 3.8, "D", v=58)
+arpeggio(96.2, 1.7, "D", SPB / 2, v=44)
+n("harp", 96.2, 3.8, 50, 52)
+n("horn", 96.2, 3.8, 62, 70)
+n("choir", 96.2, 3.8, 66, 50)
+n("vln", 96.2, 3.8, 74, 48)
+ramp("pad", [(82.0, 100), (89.4, 96), (90.2, 112), (91.2, 104), (93.0, 78), (96.0, 74), (96.6, 96), (98.0, 88), (100.0, 0)])
+ramp("horn", [(82.0, 96), (91.0, 100), (93.0, 60), (96.2, 80), (98.0, 80), (100.0, 0)])
+ramp("harp", [(82.0, 90), (91.0, 90), (93.0, 80), (98.0, 80), (100.0, 0)])
+ramp("choir", [(89.6, 80), (91.0, 96), (93.0, 50), (96.2, 76), (98.0, 76), (100.0, 0)])
+ramp("vln", [(89.6, 70), (91.0, 96), (93.0, 50), (96.2, 70), (98.0, 70), (100.0, 0)])
+ramp("bass", [(0, 100), (91.0, 100), (93.0, 84), (98.0, 84), (100.0, 0)])
 
 # ---------------------------------------------------------------- escribir MIDI
 mid = mido.MidiFile(ticks_per_beat=TPB)
@@ -239,7 +252,7 @@ mid.save(mpath)
 raw = os.path.join(OUT, "musica-raw.wav")
 subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.7", "-r", "48000", "-o", "synth.reverb.room-size=0.8",
                 "-o", "synth.reverb.width=1.0", "-o", "synth.reverb.level=0.6", "-F", raw, SF2, mpath], check=True)
-# recorte exacto a 93 s y normalización (la mezcla final la baja bajo la voz)
+# recorte exacto a END y normalización (la mezcla final la baja bajo la voz)
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-af",
                 f"atrim=0:{END},loudnorm=I=-20:TP=-2:LRA=14", "-ar", "48000", os.path.join(OUT, "musica.wav")], check=True)
 os.remove(raw)

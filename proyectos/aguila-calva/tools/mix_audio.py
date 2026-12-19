@@ -17,7 +17,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "video")
 A = os.path.join(ROOT, "assets", "audio")
 SFX = ("/root/.claude/plugins/synced/08460ef2-e1a3-42fe-b83c-b5c03e41c7b4_42dfec1e-468b-4eda-9278-8213d683d29b/"
        "hyperframes/skills/hyperframes/media-use/audio/assets/sfx")
-END = 93.0
+END = 100.0
 WORDS = json.load(open(os.path.join(ROOT, "assets", "voice", "palabras.json"), encoding="utf-8"))
 
 

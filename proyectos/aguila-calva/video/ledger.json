@@ -385,6 +385,22 @@
     "dir": 1,
     "scanRoot": "#f23"
    }
+  },
+  {
+   "id": "f23 → f24",
+   "cut": 93.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f23-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f24-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f24"
+   }
   }
  ]
 }

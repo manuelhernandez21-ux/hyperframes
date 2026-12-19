@@ -672,7 +672,7 @@ scenes["e8-cierre"] = (11, [
         f"Imágenes: USFWS, NPS y autores de Wikimedia Commons (CC BY / CC BY-SA). Créditos completos en la descripción.</div>",
     ], anim=[
         # llegada: la cámara se aleja y el águila se vuelve pequeña sobre el paisaje
-        cam("f23", 3.1, 7.9, 1.12, 1.0, exit=False),
+        cam("f23", 3.1, 7.9, 1.12, 1.0),
         rise("#f23-a", word("protegemos", E8) - 0.05),
         rise("#f23-b", word("vida", E8) - 0.1),
         pop("#f23-c", word("silvestre", E8) - 0.05, dur=0.5),
@@ -680,10 +680,45 @@ scenes["e8-cierre"] = (11, [
     ]),
 ])
 
+# ---------------- E9 Despedida (93-100): invitación a seguir y compartir; termina con aire
+E9 = 93.0
+
+
+def word_after(w, t0):
+    """Segundo (relativo a E9) de la primera `w` dicha después del segundo absoluto t0."""
+    return round(next(d["t"] for d in WORDS if d["t"] >= t0 and d["w"].strip("«»\",.:;…").lower() == w) - E9, 3)
+
+
+s24 = dict(P["s08-ojos"])
+s24.update(top=560, feather=10)
+ICON_FOLLOW = ('<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 5v14M5 12h14" '
+               'stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>')
+ICON_SHARE = ('<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M14 5l7 6.5-7 6.5v-4'
+              'c-5 0-8.5 1.6-11 5 1-5.2 4-9.8 11-10.6z" fill="currentColor"/></svg>')
+scenes["e9-final"] = (7, [
+    dict(id="f24", start=0, dur=7, photo=s24, shade_top=True, over=[
+        block("f24", 1, '<span id="f24-a" style="display:block">Sígueme</span>'
+              '<span id="f24-b" class="acc" style="display:block">para más</span>', top=300, cls="title xl"),
+        f'<div id="f24-p1" class="pill" style="left:120px;top:604px;background:#F2B705;color:#1F1A14">{ICON_FOLLOW}Seguir</div>',
+        f'<div id="f24-p2" class="pill" style="left:420px;top:604px;background:#fff;color:#1F1A14">{ICON_SHARE}Compartir</div>',
+        '<div id="f24-fade" class="dim"></div>',
+    ], anim=[
+        # la cámara sigue entrando hacia la mirada; cada botón llega con su palabra; al final, aire y fundido
+        cam("f24", 0, 7, 1.0, 1.08, exit=False),
+        rise("#f24-a", word_after("sígueme", E9) - 0.1),
+        rise("#f24-b", word_after("para", E9) - 0.05),
+        pop("#f24-p1", word_after("más", E9) - 0.1),
+        pop("#f24-p2", word_after("comparte", E9) - 0.05),
+        'tl.to("#f24-fade",{opacity:1,duration:1.3,ease:"power1.in"},5.7);',
+    ]),
+], ".pill{position:absolute;display:flex;align-items:center;gap:12px;height:96px;padding:0 34px 0 26px;"
+   "border-radius:48px;font-family:'Inter',sans-serif;font-weight:800;font-size:40px;"
+   "box-shadow:0 6px 24px rgba(0,0,0,.35)}")
+
 os.makedirs(os.path.join(ROOT, "compositions"), exist_ok=True)
 ids = {
     "e1-gancho": "e1", "e2-identidad": "e2", "e3-anatomia": "e3", "e4-habitat": "e4",
-    "e5-caza": "e5", "e6-nido": "e6", "e7-conservacion": "e7", "e8-cierre": "e8",
+    "e5-caza": "e5", "e6-nido": "e6", "e7-conservacion": "e7", "e8-cierre": "e8", "e9-final": "e9",
 }
 for name, spec in scenes.items():
     dur, shots, *css = spec

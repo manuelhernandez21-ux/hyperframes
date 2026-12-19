@@ -142,7 +142,7 @@ out = f"""<template>
     window.__timelines = window.__timelines || {{}};
     const tl = gsap.timeline({{ paused: true }});
     {"".join(js)}
-    tl.set({{}}, {{}}, 93);
+    tl.set({{}}, {{}}, 100);
     window.__timelines["subs"] = tl;
   </script>
 </template>
