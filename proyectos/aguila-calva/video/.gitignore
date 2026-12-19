@@ -1,3 +1,6 @@
 .hyperframes/
 node_modules/
 renders/
+assets/audio/musica.wav
+assets/audio/viento.wav
+assets/audio/agua.wav
