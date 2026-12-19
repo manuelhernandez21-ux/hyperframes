@@ -37,3 +37,23 @@ Si solo consigues algunos, no pasa nada: cada toma sin clip se queda con su foto
 - «Classic Video: Eagles' Annual Convention» (Chilkat, Alaska): 480×270 y con subtítulos en inglés incrustados.
 
 A pantalla completa en 1080×1920 se ven borrosos.
+
+## Integrados (diciembre de 2026)
+
+Llegaron 6 clips HD (1440p). Entraron 5; los originales están en `clips-originales/` (fuera de git) y los recortes,
+en `video/assets/video/` (`clips.json` guarda tramo, encuadre y color de cada uno).
+
+| Toma | Clip | Original | Ajuste |
+|---|---|---|---|
+| f02 (3.2–6 s) | v02-mirada | cabeza-gira.mp4 | primer plano; la cabeza gira hacia la cámara antes de «desaparecer» |
+| f10 (33–37.5 s) | v10-vigia | vigia-pino.mp4 | posada en la copa de un pino con agua al fondo; zoom 1.25, cielo un poco más oscuro para el título |
+| f11 (37.5–41.6 s) | v11-pesca | pesca.mp4 | atrapa el pez con las garras, coincide con «desciende y los atrapa» |
+| f22 (82–85.1 s) | v22-vuelo | vuelo-frente.mp4 | vuela de frente; el fondo blanco de estudio pasa a cielo nublado |
+| f24 (93–100 s) | v24-bosque | bosque-posada.mp4 | posada en el bosque, en franja con aire arriba para «Sígueme» y los botones; 0.8× y último cuadro congelado durante el fundido |
+
+**Descartado:** el clip del águila de cabeza y **pecho** blancos que grita con la cabeza hacia atrás.
+Es un pigargo vocinglero (*Haliaeetus vocifer*), del África subsahariana, no un águila calva:
+- El águila calva adulta tiene blancas solo la cabeza y la cola; el pecho es café oscuro.
+- Las dos especies son del mismo género, por eso se parecen.
+
+f01, f05, f14 y f16 siguen con foto. f05 lleva la regla de envergadura anclada a la foto.

@@ -46,6 +46,17 @@ Legibilidad sobre la foto:
      - Archivo del NPS: API Solr en `https://www.nps.gov/solr/`; el campo `Media_Versions_JSON` trae los MP4, pero casi todo está a 480p.
      - NASA y NOAA: dominio público.
    - Las tomas con etiquetas, mapas o gráficas se quedan en foto o papel: ahí manda la información.
+   - Antes de usar un clip, revisa cuadro por cuadro que sea la especie, el lugar o la época correctos. En el águila calva
+     llegó un pigargo vocinglero (*Haliaeetus vocifer*: pecho blanco, África) y se descartó.
+   - Si un texto o un botón tapan al sujeto, prueba en este orden:
+     1. Mueve el recorte con `x`/`y` (con `zoom` > 1 hay margen vertical).
+     2. Reasigna el clip a una toma sin texto.
+     3. Usa la franja: `top` y `h`, con un relleno del color del borde y `feather`.
+     La franja no sirve si el sujeto toca el borde del original: el corte se nota.
+   - Un fondo blanco de estudio o de cielo quemado se baja a cielo nublado con `grade`
+     (`curves=all='0/0 0.5/0.46 1/0.84'`). Así los subtítulos y los títulos blancos se leen.
+   - Si un clip es más corto que la toma, combina `speed` de 0.8 o más con `hold`, que congela el último cuadro
+     durante un fundido. Por debajo de 0.8, un clip de 24 fps se ve a saltos.
 
 1. **Foto con Ken Burns:** el caso base. Escala 1.0 → 1.04–1.08 en la toma; hasta 1.16 si la cámara va hacia el ojo.
 2. **Etiquetas:** `label(sid, n, ancla, punto_texto, "TEXTO")` y luego `draw_label(sid, n, t)`. El punto aparece, la línea se dibuja y llega el rótulo. Que la línea no cruce otro texto.

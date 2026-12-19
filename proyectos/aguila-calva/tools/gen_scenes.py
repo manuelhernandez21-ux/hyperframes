@@ -300,7 +300,8 @@ scenes = {}
 
 # ---------------- E1 Gancho (0-6)
 s01 = ph("s01-vuelo", pos=(0.56, 0.5), focus=(0.62, 0.42))
-s02 = ph("s02-cabeza", pos=(0.56, 0.52), focus=(0.36, 0.42))
+# la cabeza gira hacia la cámara y la mira (clip de video)
+s02 = ph("v02-mirada", video=True, focus=(0.46, 0.24))
 scenes["e1-gancho"] = (6, [
     dict(id="f01", start=0, dur=3.2, photo=s01, shade_top=True, over=[
         block("f01", 1, 'El águila<br/><span class="acc">calva</span>', top=320, cls="title xl"),
@@ -450,7 +451,7 @@ scenes["e3-anatomia"] = (12, [
 
 # ---------------- E4 Hábitat (29-37.5)
 E4 = 29.0
-s10 = ph("s10-arbol", mode="fitw", zoom=1.0, top=280, feather=8, focus=(0.6, 0.45))
+s10 = ph("v10-vigia", video=True, focus=(0.5, 0.42))  # vigía en la copa de un pino, agua al fondo
 map_svg_path = os.path.join(ROOT, "assets", "maps", "range.svg")
 if os.path.exists(map_svg_path):
     map_html = f'<img id="f09-map" src="assets/maps/range.svg" alt="" style="position:absolute;left:170px;top:450px;width:720px" />'
@@ -489,7 +490,7 @@ scenes["e4-habitat"] = (8.5, [
 
 # ---------------- E5 Caza (37.5-50.5)
 E5 = 37.5
-s11 = ph("s11-pez", pos=(0.62, 0.5), focus=(0.62, 0.78))
+s11 = ph("v11-pesca", video=True, focus=(0.5, 0.66))  # atrapa un pez con las garras
 s12 = ph("s12-carrona", mode="fitw", zoom=3.4, top=-380, dx=60, bg="#9a9a96", origin=(540, 1280))
 s13 = ph("s13-pescadora", pos=(0.36, 0.42), focus=(0.4, 0.3))
 scenes["e5-caza"] = (13, [
@@ -676,7 +677,7 @@ scenes["e7-conservacion"] = (16, [
 
 # ---------------- E8 Cierre (82-93)
 E8 = 82.0
-s22 = ph("s22-vuelo", mode="fitw", zoom=1.05, top=560, dx=-20, edge="top", feather=22, focus=(0.55, 0.4))
+s22 = ph("v22-vuelo", video=True, focus=(0.5, 0.5))  # vuela de frente hacia la cámara
 s23 = ph("s23-paisaje", pos=(0.5, 0.5), focus=(0.45, 0.6))
 scenes["e8-cierre"] = (11, [
     dict(id="f22", start=0, dur=3.1, photo=s22, shade_bot=False, anim=[
@@ -707,8 +708,7 @@ def word_after(w, t0):
     return round(next(d["t"] for d in WORDS if d["t"] >= t0 and d["w"].strip("«»\",.:;…").lower() == w) - E9, 3)
 
 
-s24 = dict(P["s08-ojos"])
-s24.update(top=560, feather=10)
+s24 = ph("v24-bosque", video=True, focus=(0.6, 0.56))  # posada en el bosque; el clip deja aire arriba
 ICON_FOLLOW = ('<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 5v14M5 12h14" '
                'stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>')
 ICON_SHARE = ('<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M14 5l7 6.5-7 6.5v-4'
