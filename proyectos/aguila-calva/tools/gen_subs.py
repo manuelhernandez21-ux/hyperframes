@@ -20,24 +20,72 @@ for m in re.finditer(r"^## Frame (\d+): .*?\(([\d.]+)-([\d.]+)s\)\n(.*?)(?=^## |
         frames.append((float(a), float(b), vo.group(1)))
 
 # Frases ya grabadas (assets/voice/frases.json): tiempos reales de la voz; el resto, estimado.
-pad = {}
+pad, rec_file = {}, {}
 fj = os.path.join(ROOT, "assets", "voice", "frases.json")
 if os.path.exists(fj):
     import json
-    rec = [(p["start"], p["end"], p["text"]) for p in json.load(open(fj, encoding="utf-8"))]
+    recj = json.load(open(fj, encoding="utf-8"))
+    rec = [(p["start"], p["end"], p["text"]) for p in recj]
+    rec_file = {(p["start"], p["end"], p["text"]): os.path.join(ROOT, "assets", "voice", "frases", p["file"]) for p in recj}
     until = max(e for _, e, _ in rec)
     frames = rec + [f for f in frames if f[0] >= until - 0.01]
     pad = {f: (0.0, 0.0) for f in rec}
 
 
 def syllables(tok):
+    core = tok.strip("«»\",.:;…")
+    if core.isupper() and len(core) > 1:  # siglas: DDT = de-de-te
+        return len(core)
     return max(1, len(re.findall(r"[aeiouáéíóúü]+", tok.lower())))
+
+
+def pauses(path):
+    """Silencios internos de una frase grabada (inicio, fin), en segundos desde su comienzo."""
+    import subprocess
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "silencedetect=n=-32dB:d=0.07", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    return list(zip(st, en))
+
+
+def spread(toks, t0, t1, out):
+    weights = [syllables(t) for t in toks]
+    total, t = sum(weights), t0
+    for tok, w in zip(toks, weights):
+        d = (t1 - t0) * w / total
+        out.append((tok, t, t + d))
+        t += d
 
 
 words = []  # (texto, inicio, fin)
 for fr in frames:
     start, end, text = fr
     toks = text.replace("…", " ").split()
+    # grabadas: cada coma o dos puntos se ancla a la pausa real de la voz más cercana a su
+    # posición estimada (por sílabas); si no hay una a menos de 0.45 s, queda la estimación
+    if fr in rec_file:
+        brk = [i for i, t in enumerate(toks[:-1]) if t[-1] in ",:;"]
+        if brk:
+            wts = [syllables(t) + (0.8 if t[-1] in ",:;" else 0) for t in toks]
+            tot = sum(wts)
+            ps = pauses(rec_file[fr])
+            times, prev = [start], start
+            for i in brk:
+                est = start + (end - start) * sum(wts[:i + 1]) / tot
+                cand = [p for p in ps if start + p[0] > prev and abs(start + (p[0] + p[1]) / 2 - est) < 0.45]
+                if cand:
+                    p = min(cand, key=lambda p: abs(start + (p[0] + p[1]) / 2 - est))
+                    times += [start + p[0], start + p[1]]
+                else:
+                    times += [est, est]
+                prev = times[-1]
+            times.append(end)
+            edges = [0] + [i + 1 for i in brk] + [len(toks)]
+            for j in range(len(edges) - 1):
+                spread(toks[edges[j]:edges[j + 1]], times[2 * j], times[2 * j + 1], words)
+            words.append(None)
+            continue
     a0, a1 = pad.get(fr, (0.2, 0.25))
     t0, t1 = start + a0, end - a1
     # peso por sílabas, y una pausa breve tras coma o dos puntos

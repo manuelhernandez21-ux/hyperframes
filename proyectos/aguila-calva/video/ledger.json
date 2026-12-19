@@ -1,14 +1,390 @@
 {
-  "fps": 30,
-  "note": "Corriente del documental: la cámara siempre empuja hacia adelante (Z+). Cortes secos con ambas cámaras en movimiento; sin fundidos. Fase 3 cubre E1-E2 (0-17 s).",
-  "seams": [
-    { "id": "f01 título → f02 mirada", "cut": 3.2, "technique": "corte en empuje Z+",
-      "exit": { "selector": "#f01-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f02-img", "axis": "z", "dir": 1, "scanRoot": "#f02" } },
-    { "id": "f02 mirada → f03 nombre", "cut": 6.0, "technique": "corte en empuje Z+ (de E1 a E2)",
-      "exit": { "selector": "#f02-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f03-img", "axis": "z", "dir": 1, "scanRoot": "#f03" } },
-    { "id": "f03 nombre → f04b etiquetas", "cut": 11.4, "technique": "corte en empuje Z+",
-      "exit": { "selector": "#f03-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f04b-img", "axis": "z", "dir": 1, "scanRoot": "#f04b" } },
-    { "id": "f04b etiquetas → f04 bald", "cut": 13.6, "technique": "punch-in Z+ (misma idea, más cerca)",
-      "exit": { "selector": "#f04b-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f04-img", "axis": "z", "dir": 1, "scanRoot": "#f04" } }
-  ]
+ "fps": 30,
+ "note": "Corriente del documental: la cámara siempre empuja hacia adelante (Z+). Cortes secos con ambas cámaras en movimiento; sin fundidos. El plano final (f23) se aleja después de entrar empujando: es la llegada.",
+ "seams": [
+  {
+   "id": "f01 → f02",
+   "cut": 3.2,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f01-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f02-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f02"
+   }
+  },
+  {
+   "id": "f02 → f03",
+   "cut": 6.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f02-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f03-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f03"
+   }
+  },
+  {
+   "id": "f03 → f04b",
+   "cut": 11.4,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f03-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f04b-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f04b"
+   }
+  },
+  {
+   "id": "f04b → f04",
+   "cut": 13.6,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f04b-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f04-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f04"
+   }
+  },
+  {
+   "id": "f04 → f05",
+   "cut": 17.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f04-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f05-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f05"
+   }
+  },
+  {
+   "id": "f05 → f05b",
+   "cut": 19.3,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f05-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f05b-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f05b"
+   }
+  },
+  {
+   "id": "f05b → f06",
+   "cut": 23.4,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f05b-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f06-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f06"
+   }
+  },
+  {
+   "id": "f06 → f07",
+   "cut": 24.6,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f06-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f07-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f07"
+   }
+  },
+  {
+   "id": "f07 → f08",
+   "cut": 25.6,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f07-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f08-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f08"
+   }
+  },
+  {
+   "id": "f08 → f09",
+   "cut": 29.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f08-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f09-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f09"
+   }
+  },
+  {
+   "id": "f09 → f10",
+   "cut": 33.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f09-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f10-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f10"
+   }
+  },
+  {
+   "id": "f10 → f11",
+   "cut": 37.5,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f10-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f11-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f11"
+   }
+  },
+  {
+   "id": "f11 → f12",
+   "cut": 41.6,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f11-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f12-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f12"
+   }
+  },
+  {
+   "id": "f12 → f13",
+   "cut": 44.6,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f12-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f13-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f13"
+   }
+  },
+  {
+   "id": "f13 → f14",
+   "cut": 50.5,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f13-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f14-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f14"
+   }
+  },
+  {
+   "id": "f14 → f15",
+   "cut": 57.1,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f14-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f15-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f15"
+   }
+  },
+  {
+   "id": "f15 → f16",
+   "cut": 60.6,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f15-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f16-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f16"
+   }
+  },
+  {
+   "id": "f16 → f17",
+   "cut": 64.1,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f16-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f17-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f17"
+   }
+  },
+  {
+   "id": "f17 → f18",
+   "cut": 66.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f17-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f18-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f18"
+   }
+  },
+  {
+   "id": "f18 → f19",
+   "cut": 70.2,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f18-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f19-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f19"
+   }
+  },
+  {
+   "id": "f19 → f20",
+   "cut": 72.7,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f19-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f20-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f20"
+   }
+  },
+  {
+   "id": "f20 → f21",
+   "cut": 76.5,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f20-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f21-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f21"
+   }
+  },
+  {
+   "id": "f21 → f22",
+   "cut": 82.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f21-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f22-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f22"
+   }
+  },
+  {
+   "id": "f22 → f23",
+   "cut": 85.1,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f22-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f23-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f23"
+   }
+  }
+ ]
 }
