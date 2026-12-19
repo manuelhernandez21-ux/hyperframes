@@ -55,3 +55,11 @@ normal `npx skills add` discovery and from `npx skills add ... --all`. A named
 `metadata.internal`; no environment variable is needed. `INSTALL_INTERNAL_SKILLS=1`
 opts internal skills into normal discovery and bulk installation. This does not
 change local agent discovery.
+
+## Documental de naturaleza vertical
+
+`documental-naturaleza-vertical` produce documentales cortos de vida silvestre
+en 9:16 para TikTok (fotos reales con cámara, voz Kokoro es-419, subtítulos
+palabra por palabra, música MIDI orquestal, ambiente, mezcla con ducking y
+pantalla final «Sígueme / Comparte»), en 6 fases con aprobación. Nació del
+proyecto `proyectos/aguila-calva/`; sus scripts reproducen ese video.

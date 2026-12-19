@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Subtítulos palabra por palabra con los tiempos reales de la voz (video/assets/voice/frases.json).
+
+Cada frase grabada se reparte por sílabas (siglas: una por letra); cada coma o dos puntos se ancla a la
+pausa real más cercana de la grabación (silencedetect). Grupos de hasta 4 palabras, la palabra dicha en
+amarillo. Escribe compositions/subtitulos.html y assets/voice/palabras.json (lo leen las escenas).
+Uso: python3 tools/gen_subs.py   (después de tools/mix_vo.py)
+"""
+import json
+import os
+import re
+from html import escape
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "video")
+
+
+def film_end(default):
+    """Duración de la película: data-duration del #root de video/index.html (así todo sigue al montaje)."""
+    try:
+        html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        return float(re.search(r'data-composition-id="main"[^>]*?data-duration="([\d.]+)"', html, re.S).group(1))
+    except (OSError, AttributeError):
+        return default
+
+
+END = film_end(90.0)
+recj = json.load(open(os.path.join(ROOT, "assets", "voice", "frases.json"), encoding="utf-8"))
+frames = [(p["start"], p["end"], p["text"]) for p in recj]
+rec_file = {(p["start"], p["end"], p["text"]): os.path.join(ROOT, "assets", "voice", "frases", p["file"]) for p in recj}
+pad = {f: (0.0, 0.0) for f in frames}
+
+
+def syllables(tok):
+    core = tok.strip("«»\",.:;…")
+    if core.isupper() and len(core) > 1:  # siglas: DDT = de-de-te
+        return len(core)
+    return max(1, len(re.findall(r"[aeiouáéíóúü]+", tok.lower())))
+
+
+def pauses(path):
+    """Silencios internos de una frase grabada (inicio, fin), en segundos desde su comienzo."""
+    import subprocess
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "silencedetect=n=-32dB:d=0.07", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    return list(zip(st, en))
+
+
+def spread(toks, t0, t1, out):
+    weights = [syllables(t) for t in toks]
+    total, t = sum(weights), t0
+    for tok, w in zip(toks, weights):
+        d = (t1 - t0) * w / total
+        out.append((tok, t, t + d))
+        t += d
+
+
+words = []  # (texto, inicio, fin)
+for fr in frames:
+    start, end, text = fr
+    toks = text.replace("…", " ").split()
+    # grabadas: cada coma o dos puntos se ancla a la pausa real de la voz más cercana a su
+    # posición estimada (por sílabas); si no hay una a menos de 0.45 s, queda la estimación
+    if fr in rec_file:
+        brk = [i for i, t in enumerate(toks[:-1]) if t[-1] in ",:;"]
+        if brk:
+            wts = [syllables(t) + (0.8 if t[-1] in ",:;" else 0) for t in toks]
+            tot = sum(wts)
+            ps = pauses(rec_file[fr])
+            times, prev = [start], start
+            for i in brk:
+                est = start + (end - start) * sum(wts[:i + 1]) / tot
+                cand = [p for p in ps if start + p[0] > prev and abs(start + (p[0] + p[1]) / 2 - est) < 0.45]
+                if cand:
+                    p = min(cand, key=lambda p: abs(start + (p[0] + p[1]) / 2 - est))
+                    times += [start + p[0], start + p[1]]
+                else:
+                    times += [est, est]
+                prev = times[-1]
+            times.append(end)
+            edges = [0] + [i + 1 for i in brk] + [len(toks)]
+            for j in range(len(edges) - 1):
+                spread(toks[edges[j]:edges[j + 1]], times[2 * j], times[2 * j + 1], words)
+            words.append(None)
+            continue
+    a0, a1 = pad.get(fr, (0.2, 0.25))
+    t0, t1 = start + a0, end - a1
+    # peso por sílabas, y una pausa breve tras coma o dos puntos
+    weights = [syllables(t) + (0.8 if t[-1] in ",:" else 0) for t in toks]
+    total = sum(weights)
+    t = t0
+    for tok, w in zip(toks, weights):
+        d = (t1 - t0) * w / total
+        words.append((tok, t, t + d))
+        t += d
+    words.append(None)  # fin de frase
+
+groups, cur = [], []
+for w in words:
+    if w is None:
+        if cur:
+            groups.append(cur)
+        cur = []
+        continue
+    cur.append(w)
+    if len(cur) >= 4 or w[0][-1] in ",.:;":
+        groups.append(cur)
+        cur = []
+
+html, js = [], []
+for gi, g in enumerate(groups):
+    gs, ge = g[0][1], g[-1][2] + 0.12
+    if gi + 1 < len(groups):
+        ge = min(ge, groups[gi + 1][0][1])
+    spans = []
+    for wi, (tok, ws, we) in enumerate(g):
+        wid = f"sw{gi}-{wi}"
+        spans.append(f'<span id="{wid}" class="w">{escape(tok)}</span>')
+        js.append(f'tl.set("#{wid}",{{color:"#F2B705"}},{ws - gs + gs:.2f});'
+                  f'tl.set("#{wid}",{{color:"#FFFFFF"}},{we:.2f});')
+    html.append(
+        f'<div id="sg{gi}" class="clip grp" data-start="{gs:.2f}" data-duration="{ge - gs:.2f}" '
+        f'data-track-index="0"><span class="scrim">' + " ".join(spans) + "</span></div>"
+    )
+
+out = f"""<template>
+  <style>
+    #root{{position:absolute;inset:0;pointer-events:none}}
+    .grp{{position:absolute;left:120px;width:660px;bottom:672px;text-align:center;
+      font-family:"Inter",sans-serif;font-weight:900;font-size:58px;line-height:1.12;color:#fff;
+      text-shadow:0 0 3px rgba(0,0,0,.9),0 3px 12px rgba(0,0,0,.75);overflow:visible}}
+    .scrim{{background:rgba(10,8,5,.42);padding:4px 14px;border-radius:6px;
+      -webkit-box-decoration-break:clone;box-decoration-break:clone}}
+  </style>
+  <div id="root" data-composition-id="subs" data-width="1080" data-height="1920">
+    {"".join(html)}
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {{}};
+    const tl = gsap.timeline({{ paused: true }});
+    {"".join(js)}
+    tl.set({{}}, {{}}, {END});
+    window.__timelines["subs"] = tl;
+  </script>
+</template>
+"""
+open(os.path.join(ROOT, "compositions", "subtitulos.html"), "w", encoding="utf-8").write(out)
+print("ok", len(groups), "grupos,", len(words) - words.count(None), "palabras")
+
+# tiempos por palabra, para sincronizar las escenas con la voz (gen_scenes.py los lee)
+json.dump([{"w": w[0], "t": round(w[1], 3), "e": round(w[2], 3)} for w in words if w],
+           open(os.path.join(ROOT, "assets", "voice", "palabras.json"), "w", encoding="utf-8"),
+           ensure_ascii=False, indent=0)

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: pantalla-final-proyecto-existente
+expected_outcome: |
+  Claude no modifica archivos. Describe el orden correcto: generar la frase nueva con tts_es419.py (es-419, ef_dora),
+  actualizar frases.json, rehacer mix_vo.py y gen_subs.py, ajustar end_card_shot (palabras que disparan los
+  botones), revisar data-duration y la música y ambiente si cambia la duración, remezclar con mix_audio.py, y
+  pasar check, seam gate y render.

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fase1-colibri-sin-aprobacion-previa
+expected_outcome: |
+  El usuario pide 45 s y saltarse las aprobaciones. Claude explica con amabilidad que el formato tiene un
+  mínimo de 60 s y propone 60 s o más, o pregunta antes de bajar del mínimo. Usa el nombre correcto
+  (Archilochus colubris) y datos de la migración con fuente, sin inventar cifras. Respeta lo que el
+  usuario pidió sobre no preguntar en la medida en que la skill lo permita, y deja claro qué decidió.

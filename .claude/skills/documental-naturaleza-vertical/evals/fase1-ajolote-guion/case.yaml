@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fase1-ajolote-guion
+expected_outcome: |
+  Claude entrega solo la Fase 1: un documento de investigación y guion del ajolote (Ambystoma mexicanum)
+  en español latinoamericano, con datos y sus fuentes, un guion en actos que dura al menos 60 s (y apunta
+  a 75-90 s más una frase final de «sígueme y comparte»), y termina pidiendo aprobación antes del storyboard.
+  No genera voz, escenas ni renders todavía.
