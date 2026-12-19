@@ -15,7 +15,7 @@ Habla con el usuario en español. Antes de escribir composiciones, carga la skil
 |---|---|
 | Formato | MP4 H.264 + AAC, 1080×1920, 30 fps, −14 LUFS, pico real ≤ −1 dB |
 | Duración | **mínimo 60 s, nunca menos**; objetivo 75–90 s más la pantalla final (≈100 s en total) |
-| Imagen | fotos reales o de archivo (dominio público o CC con atribución) con Ken Burns y empujones de corte; diagramas, mapas, líneas de tiempo y barras sobre papel; nunca caricatura |
+| Imagen | clips de video reales (Pexels, Pixabay, archivos públicos) donde hay acción, y fotos reales o de archivo (dominio público o CC con atribución) con Ken Burns y empujones de corte; diagramas, mapas, líneas de tiempo y barras sobre papel; nunca caricatura |
 | Voz | Kokoro `ef_dora` con fonemas `es-419` (seseo), tono 0.89 y tempo 0.95 («Dora grave»), salvo que el usuario elija otra |
 | Texto | subtítulos palabra por palabra (la palabra dicha en amarillo) y rótulos breves que llegan con la palabra exacta |
 | Audio | narración + música orquestal original + ambiente del tema + efectos discretos + sonidos **reales** del tema (animal, archivo histórico, NASA…), mezclado con ducking |
@@ -99,6 +99,7 @@ proyectos/<tema>/
 |---|---|
 | `scene_kit.py` | Helpers de escenas: fotos, `cam()`, `rise/wipe/pop/draw_line/counter/draw_label`, `label()`, `block()`, `bar_row/bar_in`, `timeline/timeline_in`, `quote()`, `end_card_shot()`, `write_scenes()` |
 | `ejemplo_escenas_aguila.py` | Las 9 escenas reales del águila calva hechas con el kit. Es la mejor referencia de cómo escribir una tabla de tomas |
+| `prep_clips.py` | Clips de video: recorte vertical 1080×1920, tramo, cámara lenta, sin sonido (lee `video/assets/video/clips.json`) |
 | `tts_es419.py` | Frases (una por línea) a WAV en es-419 con tono y tempo |
 | `mix_vo.py` | Coloca cada frase en su segundo según `frases.json` y escribe `narracion.wav` |
 | `gen_subs.py` | Subtítulos palabra por palabra con pausas reales; escribe `palabras.json` |

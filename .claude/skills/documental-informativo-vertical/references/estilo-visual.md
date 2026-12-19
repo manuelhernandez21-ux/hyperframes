@@ -36,6 +36,17 @@ Legibilidad sobre la foto:
 
 ## Tipos de toma
 
+0. **Clip de video** (donde hay acción: vuelo, caza, crías, paisaje en movimiento). En `ph()` pon `video=True`
+   y el nombre del clip preparado con `prep_clips.py` (`assets/video/<nombre>.mp4`, 1080×1920, sin sonido).
+   - La toma usa el clip en lugar de la foto. La cámara (Ken Burns y empujones) y los revelados funcionan igual.
+   - El `<video>` va temporizado fuera de la toma, con `data-hf-media-start-basis="local"`.
+   - La fuente tiene que ser HD: 1080p o 4K. `prep_clips.py` avisa si escala más de 2×; con material de 480p se ve borroso.
+   - Fuentes:
+     - Pexels y Pixabay: licencia libre; el usuario suele tener que descargarlas.
+     - Archivo del NPS: API Solr en `https://www.nps.gov/solr/`; el campo `Media_Versions_JSON` trae los MP4, pero casi todo está a 480p.
+     - NASA y NOAA: dominio público.
+   - Las tomas con etiquetas, mapas o gráficas se quedan en foto o papel: ahí manda la información.
+
 1. **Foto con Ken Burns:** el caso base. Escala 1.0 → 1.04–1.08 en la toma; hasta 1.16 si la cámara va hacia el ojo.
 2. **Etiquetas:** `label(sid, n, ancla, punto_texto, "TEXTO")` y luego `draw_label(sid, n, t)`. El punto aparece, la línea se dibuja y llega el rótulo. Que la línea no cruce otro texto.
 3. **Lámina de papel** (`paper=True`): toda la lámina va dentro de la cámara.

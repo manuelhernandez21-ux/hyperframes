@@ -99,6 +99,21 @@ def photo_html(sid, photo):
     )
 
 
+def video_html(sid, photo, start, dur):
+    """Clip de video en lugar de la foto: assets/video/<src>.mp4, ya recortado a 1080x1920 (prep_clips.py).
+    El <video> es el elemento temporizado; sus capas de cámara (#id-cam, #id-push) no llevan tiempo, por eso
+    va fuera de la toma, justo debajo de ella. Sin sonido: el audio es la mezcla."""
+    ox, oy = photo.get("origin") or (W * photo.get("focus", (0.5, 0.5))[0], H * photo.get("focus", (0.5, 0.5))[1])
+    return (
+        f'<div id="{sid}-cam" class="cam" style="transform-origin:{ox:.0f}px {oy:.0f}px">'
+        f'<div id="{sid}-push" class="cam" style="transform-origin:{ox:.0f}px {oy:.0f}px">'
+        f'<video id="{sid}-img" class="clip photo" src="assets/video/{photo["src"]}.mp4" muted playsinline '
+        f'data-start="{start}" data-duration="{dur}" data-media-start="{photo.get("media_start", 0)}" '
+        f'data-track-index="1" data-hf-media-start-basis="local" style="left:0;top:0;width:{W}px;height:{H}px;object-fit:cover"></video>'
+        f"</div></div>"
+    )
+
+
 # ---------------------------------------------------------------- overlays
 LEN = {}
 
@@ -233,7 +248,10 @@ def scene_file(cid, dur, shots, extra_css=""):
     for sh in shots:
         sid = sh["id"]
         inner = []
-        if "photo" in sh:
+        is_video = "photo" in sh and sh["photo"].get("video")
+        if is_video:
+            body.append(video_html(sid, sh["photo"], sh["start"], sh["dur"]))
+        elif "photo" in sh:
             inner.append(photo_html(sid, sh["photo"]))
         if sh.get("paper"):
             inner.append('<div class="paper"></div>')
