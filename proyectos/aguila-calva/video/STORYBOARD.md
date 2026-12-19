@@ -33,7 +33,7 @@ voice: Kokoro ef_dora, tono grave (Fase 5)
 - sound: silencio de 0.5 s antes de "desaparecer"
 - asset: s02-cabeza (Martin Falbisoner, CC BY-SA 3.0)
 
-## Frame 3: Su nombre (6.0-10.8s)
+## Frame 3: Su nombre (6.0-11.4s)
 
 - act: 2. Identidad
 - duration: 4.8s
@@ -46,7 +46,7 @@ voice: Kokoro ef_dora, tono grave (Fase 5)
 - sound: entra la música con pulso suave
 - asset: s03-retrato (Saffron Blaze, CC BY-SA 3.0)
 
-## Frame 4: No es calva (10.8-13.4s)
+## Frame 4: No es calva (11.4-13.6s)
 
 - act: 2. Identidad
 - duration: 2.6s
@@ -60,7 +60,7 @@ voice: Kokoro ef_dora, tono grave (Fase 5)
 - sound: un "tic" suave por etiqueta
 - asset: s04-cuerpo (Gzen92, CC BY-SA 4.0)
 
-## Frame 5: Bald = blanco (13.4-17.0s)
+## Frame 5: Bald = blanco (13.6-17.0s)
 
 - act: 2. Identidad
 - duration: 3.6s

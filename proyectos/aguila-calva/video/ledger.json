@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "note": "Corriente del documental: la cámara siempre empuja hacia adelante (Z+). Cortes secos con ambas cámaras en movimiento; sin fundidos. Fase 3 cubre E1-E2 (0-17 s).",
+  "seams": [
+    { "id": "f01 título → f02 mirada", "cut": 3.2, "technique": "corte en empuje Z+",
+      "exit": { "selector": "#f01-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f02-img", "axis": "z", "dir": 1, "scanRoot": "#f02" } },
+    { "id": "f02 mirada → f03 nombre", "cut": 6.0, "technique": "corte en empuje Z+ (de E1 a E2)",
+      "exit": { "selector": "#f02-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f03-img", "axis": "z", "dir": 1, "scanRoot": "#f03" } },
+    { "id": "f03 nombre → f04b etiquetas", "cut": 11.4, "technique": "corte en empuje Z+",
+      "exit": { "selector": "#f03-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f04b-img", "axis": "z", "dir": 1, "scanRoot": "#f04b" } },
+    { "id": "f04b etiquetas → f04 bald", "cut": 13.6, "technique": "punch-in Z+ (misma idea, más cerca)",
+      "exit": { "selector": "#f04b-img", "axis": "z", "dir": 1 }, "entry": { "selector": "#f04-img", "axis": "z", "dir": 1, "scanRoot": "#f04" } }
+  ]
+}

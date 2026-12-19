@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Genera las escenas (compositions/*.html) del documental a partir de la lista de tomas.
 
-Fase 2: cada toma se posa en su estado final (sin animación) para el storyboard.
+Fase 2: cada toma posada en su estado final (storyboard).
+Fase 3+: las tomas con "anim" llevan cámara y revelados sincronizados con la voz (palabras.json).
 Uso: python3 tools/gen_scenes.py  (desde proyectos/aguila-calva)
 """
 import json
@@ -73,6 +74,7 @@ def edge_colors(name):
 
 def photo_html(sid, photo):
     left, top, dw, dh = geom(photo)
+    ox, oy = pt(photo, *photo["focus"]) if "focus" in photo else (W / 2, H / 2)
     src = photo["src"] + ("-sepia" if photo.get("sepia") else "")
     if photo.get("sepia"):
         make_sepia(photo["src"])
@@ -90,19 +92,26 @@ def photo_html(sid, photo):
         style += f";-webkit-mask-image:{mask};mask-image:{mask}"
     return (
         f'<div class="ground" style="background:{bg}"></div>'
-        f'<div id="{sid}-cam" class="cam">'
+        f'<div id="{sid}-cam" class="cam" style="transform-origin:{ox:.0f}px {oy:.0f}px">'
+        f'<div id="{sid}-push" class="cam" style="transform-origin:{ox:.0f}px {oy:.0f}px">'
         f'<img id="{sid}-img" class="photo" src="assets/photos/{src}.jpg" alt="" style="{style}" />'
-        f"</div>"
+        f"</div></div>"
     )
 
 
 # ---------------------------------------------------------------- overlays
+LEN = {}
+
+
 def label(sid, n, anchor, at, text, align="left"):
     """Punto amarillo en el ancla, línea guía y rótulo."""
     (ax, ay), (tx, ty) = anchor, at
+    L = ((tx - ax) ** 2 + (ty - ay) ** 2) ** 0.5 + 2
+    LEN[f"{sid}-{n}"] = round(L)
     svg = (
         f'<svg id="{sid}-ln{n}" class="leader" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
-        f'<line x1="{ax:.0f}" y1="{ay:.0f}" x2="{tx:.0f}" y2="{ty:.0f}" />'
+        f'<line x1="{ax:.0f}" y1="{ay:.0f}" x2="{tx:.0f}" y2="{ty:.0f}" '
+        f'style="stroke-dasharray:{L:.0f}" />'
         f'<circle cx="{ax:.0f}" cy="{ay:.0f}" r="9" /></svg>'
     )
     if align == "left":
@@ -117,6 +126,50 @@ def block(sid, n, html, left=120, top=300, width=768, cls="title", extra=""):
         f'<div id="{sid}-t{n}" class="{cls}" style="left:{left}px;top:{top}px;width:{width}px;{extra}">'
         f"{html}</div>"
     )
+
+
+# ---------------------------------------------------------------- animation helpers (JS for the scene timeline)
+VOICE = os.path.join(ROOT, "assets", "voice", "palabras.json")
+WORDS = json.load(open(VOICE, encoding="utf-8")) if os.path.exists(VOICE) else []
+
+
+def word(w, host, n=1):
+    """Segundo (relativo a la escena que empieza en `host`) en que se dice la n-ésima `w`."""
+    hits = [d["t"] for d in WORDS if d["w"].strip("«»\",.:;…").lower() == w.lower()]
+    return round(hits[n - 1] - host, 3)
+
+
+PUSH = 0.035  # empujón de cámara en cada corte (capa #id-push, encima del Ken Burns)
+
+
+def cam(sid, t0, dur, s0, s1, entry=True, exit=True):
+    """Cámara con intención: Ken Burns lineal (#id-cam) y, en cada corte, un empujón (#id-push)
+    que acelera hacia el corte al salir y entra todavía en movimiento: la cámara nunca se detiene."""
+    k = 1 + PUSH if entry else 1.0  # el empujón de entrada parte de 1-PUSH: compensar para no ver bordes
+    js = f'tl.fromTo("#{sid}-cam",{{scale:{s0 * k:.4f}}},{{scale:{s1 * k:.4f},duration:{dur},ease:"none"}},{t0});'
+    if entry:
+        js += (f'tl.fromTo("#{sid}-push",{{scale:{1 - PUSH:.4f}}},{{scale:1,duration:0.4,ease:"power3.out",'
+               f'immediateRender:false}},{t0});')
+    if exit:
+        js += (f'tl.fromTo("#{sid}-push",{{scale:1}},{{scale:{1 + PUSH:.4f},duration:0.3,ease:"power2.in",'
+               f'immediateRender:false}},{t0 + dur - 0.3:.3f});')
+    return js
+
+
+def rise(sel, t, dist=36, dur=0.4):
+    return f'tl.from("{sel}",{{y:{dist},autoAlpha:0,duration:{dur},ease:"power3.out"}},{t:.3f});'
+
+
+def wipe(sel, t, dur=0.6):
+    return (f'tl.fromTo("{sel}",{{clipPath:"inset(-20% 100% -20% -6%)"}},'
+            f'{{clipPath:"inset(-20% -6% -20% -6%)",duration:{dur},ease:"power2.out"}},{t:.3f});')
+
+
+def draw_label(sid, n, t):
+    """Punto que aparece, línea que se dibuja hacia el rótulo, rótulo que llega."""
+    return (f'tl.from("#{sid}-ln{n} circle",{{scale:0,transformOrigin:"50% 50%",duration:0.3,ease:"back.out(1.6)"}},{t:.3f});'
+            f'tl.fromTo("#{sid}-ln{n} line",{{strokeDashoffset:{LEN[f"{sid}-{n}"]}}},{{strokeDashoffset:0,duration:0.4,ease:"power2.out"}},{t + 0.08:.3f});'
+            + rise(f"#{sid}-lb{n}", t + 0.3, dist=20, dur=0.35))
 
 
 # ---------------------------------------------------------------- CSS shared by every scene
@@ -141,8 +194,9 @@ CSS = """
 .note{font-family:"Inter",sans-serif;font-weight:700;font-size:30px;line-height:1.3;opacity:.92}
 .acc{color:#F2B705}
 .strike{position:relative;display:inline-block}
-.strike::after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:10px;background:#F2B705;
-  transform:rotate(-4deg)}
+.strike .bar{position:absolute;left:-6px;right:-6px;top:52%;height:10px;background:#F2B705;
+  transform:rotate(-4deg);transform-origin:0 50%}
+.dim{position:absolute;inset:0;background:#000;opacity:0}
 .lbl{font-family:"Inter",sans-serif;font-weight:700;font-size:40px;line-height:1.1;white-space:nowrap}
 .leader{position:absolute;left:0;top:0;overflow:visible}
 .leader line{stroke:#F2B705;stroke-width:3}
@@ -156,7 +210,7 @@ CSS = """
 
 
 def scene_file(cid, dur, shots, extra_css=""):
-    body = []
+    body, js = [], []
     for sh in shots:
         sid = sh["id"]
         inner = []
@@ -173,6 +227,7 @@ def scene_file(cid, dur, shots, extra_css=""):
         if sh.get("shade_bot", "photo" in sh):
             inner.append('<div class="shade-bot"></div>')
         inner.extend(sh.get("over", []))
+        js.extend(sh.get("anim", []))
         body.append(
             f'<div id="{sid}" class="clip shot" data-start="{sh["start"]}" data-duration="{sh["dur"]}" '
             f'data-track-index="0">' + "".join(inner) + "</div>"
@@ -185,6 +240,7 @@ def scene_file(cid, dur, shots, extra_css=""):
   <script>
     window.__timelines = window.__timelines || {{}};
     const tl = gsap.timeline({{ paused: true }});
+    {"".join(js)}
     tl.set({{}}, {{}}, {dur});
     window.__timelines["{cid}"] = tl;
   </script>
@@ -204,34 +260,65 @@ def ph(key, **kw):
 scenes = {}
 
 # ---------------- E1 Gancho (0-6)
-s01 = ph("s01-vuelo", pos=(0.56, 0.5))
-s02 = ph("s02-cabeza", pos=(0.56, 0.52))
+s01 = ph("s01-vuelo", pos=(0.56, 0.5), focus=(0.62, 0.42))
+s02 = ph("s02-cabeza", pos=(0.56, 0.52), focus=(0.36, 0.42))
 scenes["e1-gancho"] = (6, [
     dict(id="f01", start=0, dur=3.2, photo=s01, shade_top=True, over=[
         block("f01", 1, 'El águila<br/><span class="acc">calva</span>', top=320, cls="title xl"),
+        block("f01", 2, "Ave nacional de EE.&nbsp;UU.", top=600, cls="kick"),
+    ], anim=[
+        # el título está en pantalla desde el fotograma 0 (gancho); el dato llega con "nacional"
+        cam("f01", 0, 3.2, 1.0, 1.07, entry=False),
+        rise("#f01-t2", word("nacional", 0) - 0.1),
     ]),
-    dict(id="f02", start=3.2, dur=2.8, photo=s02),
+    dict(id="f02", start=3.2, dur=2.8, photo=s02, over=['<div id="f02-dim" class="dim"></div>'], anim=[
+        # empuje hacia el ojo; con "desaparecer" la imagen se apaga
+        cam("f02", 3.2, 2.8, 1.0, 1.16),
+        f'tl.to("#f02-dim",{{opacity:0.62,duration:{6.0 - word("desaparecer", 0):.2f},ease:"power1.in"}},{word("desaparecer", 0):.3f});',
+    ]),
 ])
 
 # ---------------- E2 Identidad (6-17)
-s03 = ph("s03-retrato", mode="fitw", zoom=1.4, top=420, dx=-76, feather=6)
-s04 = ph("s04-cuerpo", pos=(0.5, 0.5))
-s04b = dict(s04, zoom=1.35, pos=(0.47, 0.14))
+s03 = ph("s03-retrato", mode="fitw", zoom=1.4, top=420, dx=-76, feather=6, focus=(0.55, 0.35))
+s04 = ph("s04-cuerpo", pos=(0.5, 0.5), focus=(0.52, 0.3))
+s04b = dict(s04, zoom=1.35, pos=(0.47, 0.14), focus=(0.52, 0.16))
+E2 = 6.0
 scenes["e2-identidad"] = (11, [
-    dict(id="f03", start=0, dur=4.8, photo=s03, over=[
+    dict(id="f03", start=0, dur=5.4, photo=s03, over=[
         block("f03", 1, '<i style="font-style:italic;text-transform:none">Haliaeetus</i>', top=300, cls="title", extra="font-size:84px"),
         block("f03", 2, '= águila <span class="acc">marina</span>', top=400, cls="kick", extra="font-size:46px"),
         block("f03", 3, '<i style="font-style:italic;text-transform:none">leucocephalus</i>', top=480, cls="title", extra="font-size:84px"),
         block("f03", 4, '= cabeza <span class="acc">blanca</span>', top=580, cls="kick", extra="font-size:46px"),
+    ], anim=[
+        # el nombre se escribe al decirlo; cada traducción llega con su palabra
+        cam("f03", 0, 5.4, 1.0, 1.06),
+        wipe("#f03-t1", word("Haliaeetus", E2) - 0.05),
+        wipe("#f03-t3", word("leucocephalus", E2) - 0.05, dur=0.7),
+        rise("#f03-t2", word("águila", E2, 2) - 0.05),
+        rise("#f03-t4", word("cabeza", E2) - 0.05),
     ]),
-    dict(id="f04", start=7.4, dur=3.6, photo=s04b, over=[
-        block("f04", 1, '<span class="strike">Bald</span><br/>= <span class="acc">blanco</span>', top=760, cls="title xl"),
-        block("f04", 2, "en inglés antiguo", top=1030, cls="kick"),
-    ]),
-    dict(id="f04b", start=4.8, dur=2.6, photo=s04, over=[
+    dict(id="f04b", start=5.4, dur=2.2, photo=s04, over=[
         label("f04b", 1, pt(s04, 0.56, 0.18), (700, 330), "CABEZA<br/>BLANCA"),
         label("f04b", 2, pt(s04, 0.37, 0.205), (150, 560), "PICO AMARILLO"),
         label("f04b", 3, pt(s04, 0.62, 0.42), (700, 760), "CUERPO<br/>MARRÓN"),
+    ], anim=[
+        cam("f04b", 5.4, 2.2, 1.0, 1.05),
+        draw_label("f04b", 1, word("no", E2) - 0.05),
+        draw_label("f04b", 2, word("no", E2) + 0.25),
+        draw_label("f04b", 3, word("no", E2) + 0.55),
+    ]),
+    dict(id="f04", start=7.6, dur=3.4, photo=s04b, over=[
+        block("f04", 1, '<span class="strike">Bald<span id="f04-bar" class="bar"></span></span><br/>'
+              '<span id="f04-eq" style="display:inline-block">= <span class="acc">blanco</span></span>', top=760, cls="title xl"),
+        block("f04", 2, "uso antiguo del inglés", top=1030, cls="kick"),
+    ], anim=[
+        # BALD entra con el corte; se tacha; pausa; "= BLANCO" aterriza (la pausa es la coma dramática)
+        cam("f04", 7.6, 3.4, 1.0, 1.06),
+        'tl.set("#f04-eq",{autoAlpha:0},0);',
+        rise("#f04 .strike", 7.6, dist=28, dur=0.35),
+        f'tl.fromTo("#f04-bar",{{scaleX:0,rotation:-4}},{{scaleX:1,rotation:-4,duration:0.35,ease:"power2.out"}},{word("palabra", E2) - 0.05:.3f});',
+        rise("#f04-t2", word("antigua", E2) - 0.1),
+        f'tl.fromTo("#f04-eq",{{autoAlpha:0,y:30,scale:0.86}},{{autoAlpha:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"}},{word("significaba", E2) + 0.2:.3f});',
     ]),
 ])
 

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "q1.wav",
+    "start": 0.3,
+    "text": "Es el ave nacional de Estados Unidos…",
+    "end": 2.509
+  },
+  {
+    "file": "q2.wav",
+    "start": 3.4,
+    "text": "y estuvo a punto de desaparecer.",
+    "end": 5.427
+  },
+  {
+    "file": "q3.wav",
+    "start": 6.2,
+    "text": "Es el águila calva, Haliaeetus leucocephalus:",
+    "end": 8.992
+  },
+  {
+    "file": "q4.wav",
+    "start": 9.1,
+    "text": "«águila marina de cabeza blanca».",
+    "end": 11.18
+  },
+  {
+    "file": "q5.wav",
+    "start": 11.55,
+    "text": "Y no, no es calva:",
+    "end": 12.642
+  },
+  {
+    "file": "q6.wav",
+    "start": 12.9,
+    "text": "en inglés, «bald» viene de una palabra antigua que significaba «blanco».",
+    "end": 16.796
+  }
+]

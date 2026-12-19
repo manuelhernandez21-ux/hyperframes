@@ -19,11 +19,29 @@ for m in re.finditer(r"^## Frame (\d+): .*?\(([\d.]+)-([\d.]+)s\)\n(.*?)(?=^## |
     if vo:
         frames.append((float(a), float(b), vo.group(1)))
 
+# Frases ya grabadas (assets/voice/frases.json): tiempos reales de la voz; el resto, estimado.
+pad = {}
+fj = os.path.join(ROOT, "assets", "voice", "frases.json")
+if os.path.exists(fj):
+    import json
+    rec = [(p["start"], p["end"], p["text"]) for p in json.load(open(fj, encoding="utf-8"))]
+    until = max(e for _, e, _ in rec)
+    frames = rec + [f for f in frames if f[0] >= until - 0.01]
+    pad = {f: (0.0, 0.0) for f in rec}
+
+
+def syllables(tok):
+    return max(1, len(re.findall(r"[aeiouáéíóúü]+", tok.lower())))
+
+
 words = []  # (texto, inicio, fin)
-for start, end, text in frames:
+for fr in frames:
+    start, end, text = fr
     toks = text.replace("…", " ").split()
-    t0, t1 = start + 0.2, end - 0.25
-    weights = [len(t.strip("«»\",.:;")) + 2 for t in toks]
+    a0, a1 = pad.get(fr, (0.2, 0.25))
+    t0, t1 = start + a0, end - a1
+    # peso por sílabas, y una pausa breve tras coma o dos puntos
+    weights = [syllables(t) + (0.8 if t[-1] in ",:" else 0) for t in toks]
     total = sum(weights)
     t = t0
     for tok, w in zip(toks, weights):
@@ -83,3 +101,9 @@ out = f"""<template>
 """
 open(os.path.join(ROOT, "compositions", "subtitulos.html"), "w", encoding="utf-8").write(out)
 print("ok", len(groups), "grupos,", len(words) - words.count(None), "palabras")
+
+# tiempos por palabra, para sincronizar las escenas con la voz (gen_scenes.py los lee)
+import json as _json
+_json.dump([{"w": w[0], "t": round(w[1], 3), "e": round(w[2], 3)} for w in words if w],
+           open(os.path.join(ROOT, "assets", "voice", "palabras.json"), "w", encoding="utf-8"),
+           ensure_ascii=False, indent=0)
