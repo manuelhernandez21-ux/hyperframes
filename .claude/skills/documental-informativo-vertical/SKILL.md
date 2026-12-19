@@ -1,11 +1,11 @@
 ---
-name: documental-naturaleza-vertical
-description: Produce documentales cortos de naturaleza en vertical 9:16 (TikTok, Reels, Shorts) con HyperFrames, en el estilo del video del águila calva. Fotos reales con movimiento de cámara, narración en español latino (voz Kokoro es-419), subtítulos palabra por palabra, etiquetas anatómicas, mapas e infografías sobre papel, música orquestal original, viento y agua, sonidos reales del animal y pantalla final «Sígueme para más / Comparte». Trabaja en 6 fases con aprobación del usuario entre una y otra. Úsala siempre que pidan un video, documental, reel o explicativo sobre un animal, planta, ecosistema o fenómeno natural, o «otro video como el del águila calva», aunque no nombren la skill.
+name: documental-informativo-vertical
+description: Produce videos informativos cortos en vertical 9:16 (TikTok, Reels, Shorts) con HyperFrames, en estilo documental realista, sobre cualquier tema. Sirve para naturaleza y animales, historia y personajes, ciencia y espacio, lugares y culturas, inventos y tecnología, salud o curiosidades. Usa fotos reales o de archivo con movimiento de cámara, narración en español latino (voz Kokoro es-419), subtítulos palabra por palabra, etiquetas, mapas, líneas de tiempo, barras y citas, música orquestal original, ambiente, sonidos reales y pantalla final «Sígueme para más / Comparte». Trabaja en 6 fases con aprobación del usuario entre una y otra. Úsala siempre que pidan un video explicativo, documental, reel informativo o de datos curiosos sobre cualquier tema, o «otro video como el del águila calva», aunque no nombren la skill.
 ---
 
-# Documental de naturaleza vertical (estilo «Águila calva»)
+# Documental informativo vertical (estilo «Águila calva»)
 
-Esta skill reproduce un formato que ya funcionó: un documental de vida silvestre de 75–100 s para TikTok. Tiene un aspecto realista y cinematográfico, con rigor científico y una voz femenina grave en español latinoamericano. El ejemplo completo está en `proyectos/aguila-calva/` (si existe en el repo) y resumido en `references/ejemplo-aguila-calva.md`.
+Esta skill reproduce un formato que ya funcionó: un documental de 75–100 s para TikTok. Tiene un aspecto realista y cinematográfico, con rigor y una voz femenina grave en español latinoamericano. Nació con un video de naturaleza, pero el método vale para **cualquier tema informativo**: lo que cambia es la estructura de actos, el tipo de imágenes y el ambiente sonoro (ver `references/guion-y-rigor.md` § «Estructuras por tipo de tema»). El ejemplo completo está en `proyectos/aguila-calva/` (si existe en el repo) y resumido en `references/ejemplo-aguila-calva.md`.
 
 Habla con el usuario en español. Antes de escribir composiciones, carga la skill `/hyperframes`: tiene el contrato de render y la CLI. Si el repo tiene `motion-doctrine` en `.claude/skills/`, cárgala también, porque los cortes de este estilo la siguen.
 
@@ -15,18 +15,19 @@ Habla con el usuario en español. Antes de escribir composiciones, carga la skil
 |---|---|
 | Formato | MP4 H.264 + AAC, 1080×1920, 30 fps, −14 LUFS, pico real ≤ −1 dB |
 | Duración | **mínimo 60 s, nunca menos**; objetivo 75–90 s más la pantalla final (≈100 s en total) |
-| Imagen | fotos reales (dominio público o CC con atribución) con Ken Burns y empujones de corte; diagramas sobre papel; nunca caricatura |
+| Imagen | fotos reales o de archivo (dominio público o CC con atribución) con Ken Burns y empujones de corte; diagramas, mapas, líneas de tiempo y barras sobre papel; nunca caricatura |
 | Voz | Kokoro `ef_dora` con fonemas `es-419` (seseo), tono 0.89 y tempo 0.95 («Dora grave»), salvo que el usuario elija otra |
 | Texto | subtítulos palabra por palabra (la palabra dicha en amarillo) y rótulos breves que llegan con la palabra exacta |
-| Audio | narración + música orquestal original + viento/agua + efectos discretos + sonidos **reales** del animal, mezclado con ducking |
-| Cierre | pantalla «Sígueme / para más» con botones Seguir y Compartir, ~3 s de aire y fundido a negro |
+| Audio | narración + música orquestal original + ambiente del tema + efectos discretos + sonidos **reales** del tema (animal, archivo histórico, NASA…), mezclado con ducking |
+| Cierre | pantalla «Sígueme / para más» con botones Seguir y Compartir (foto protagonista del tema), ~3 s de aire y fundido a negro |
 | Extras | máster de alta calidad + copia ligera (<70 MB) para subir desde el móvil |
 
 ## Reglas que no se negocian (y por qué)
 
-- **Rigor.** No inventes comportamientos, medidas, cifras ni estadísticas. Cada dato lleva fuente y año en el documento de la Fase 1. Usa «unos», «hasta», «~» cuando la fuente da rangos. Un error factual en un documental destruye la confianza en todo lo demás.
+- **Rigor.** No inventes hechos, fechas, medidas, cifras, citas ni estadísticas. Cada dato lleva fuente y año en el documento de la Fase 1. Usa «unos», «hasta», «~» cuando la fuente da rangos. Un error factual en un documental destruye la confianza en todo lo demás. En salud, informa pero no des consejo médico personal; en temas actuales, verifica que el dato siga vigente.
+- **Citas textuales.** Solo citas verificadas en una fuente primaria o fiable, con autor y año. Si una frase célebre es apócrifa, dilo o no la uses.
 - **Duración mínima de 60 s.** Si el guion se queda corto, añade contenido verdadero. No estires con silencios.
-- **Sonidos reales del animal.** Nunca los sintetices ni uses la grabación de otra especie (el clásico «grito de águila» del cine es de un busardo colirrojo). Si no puedes descargar una grabación libre, deja el hueco en la mezcla y pide al usuario que la suba (ver `references/audio.md`).
+- **Sonidos reales.** El sonido del protagonista (un animal, un discurso histórico, un despegue, una máquina) debe ser una grabación real y libre. Nunca lo sintetices ni lo hagas pasar por auténtico, ni uses el de otra especie u otro evento (el clásico «grito de águila» del cine es de un busardo colirrojo). El ambiente genérico (viento, lluvia, ciudad) sí puede ser sintético. Si no puedes descargar la grabación, deja el hueco en la mezcla y pide al usuario que la suba (ver `references/audio.md`).
 - **Español latinoamericano.** `hyperframes tts` solo ofrece `es`, que es castellano con /θ/. Usa `scripts/tts_es419.py`, que llama a Kokoro con `lang="es-419"`. Escribe los números con letras en el texto que se locuta.
 - **Aprobación por fases.** No pases a la fase siguiente sin un «sí» explícito del usuario. Cada fase termina con una pregunta concreta en un párrafo propio.
 - **Determinismo.** Las composiciones de HyperFrames no pueden usar `Date.now()`, `Math.random()` sin semilla ni peticiones de red en el render.
@@ -34,12 +35,13 @@ Habla con el usuario en español. Antes de escribir composiciones, carga la skil
 ## Flujo en 6 fases
 
 **Fase 1: investigación y guion.** Lee `references/guion-y-rigor.md`.
+- Elige la estructura de actos según el tipo de tema (naturaleza, historia, ciencia, lugar, invento, curiosidades).
 - Escribe `<proyecto>/FASE-1-investigacion-y-guion.md` con:
-  - Ficha científica.
+  - Ficha del tema (científica, biográfica o técnica, según el caso).
   - Datos con fuente.
   - Guion en 8 escenas más la frase final, con tiempos estimados.
   - Lista de recursos visuales y sonoros.
-- Si no sabes qué voz o tipo de imagen quiere el usuario, pregúntalo aquí con opciones. Recomienda «Dora grave» y fotos de dominio público.
+- Si no sabes qué voz o tipo de imagen quiere el usuario, pregúntalo aquí con opciones. Recomienda «Dora grave» y fotos de dominio público o de archivo.
 - Pregunta: «¿Apruebas el guion para pasar a la Fase 2 (storyboard)?».
 
 **Fase 2: storyboard.**
@@ -95,13 +97,13 @@ proyectos/<tema>/
 
 | Script | Qué hace |
 |---|---|
-| `scene_kit.py` | Helpers de escenas: fotos, `cam()`, `rise/wipe/pop/draw_line/counter/draw_label`, `label()`, `block()`, `end_card_shot()`, `write_scenes()` |
+| `scene_kit.py` | Helpers de escenas: fotos, `cam()`, `rise/wipe/pop/draw_line/counter/draw_label`, `label()`, `block()`, `bar_row/bar_in`, `timeline/timeline_in`, `quote()`, `end_card_shot()`, `write_scenes()` |
 | `ejemplo_escenas_aguila.py` | Las 9 escenas reales del águila calva hechas con el kit. Es la mejor referencia de cómo escribir una tabla de tomas |
 | `tts_es419.py` | Frases (una por línea) a WAV en es-419 con tono y tempo |
 | `mix_vo.py` | Coloca cada frase en su segundo según `frases.json` y escribe `narracion.wav` |
 | `gen_subs.py` | Subtítulos palabra por palabra con pausas reales; escribe `palabras.json` |
 | `make_music.py` | Partitura MIDI (mido) tocada con FluidSynth y FluidR3_GM; edita las secciones por acto |
-| `make_ambience.py` | Viento y agua con ruido filtrado y envolventes por escena (semilla fija) |
+| `make_ambience.py` | Ambiente con ruido filtrado y envolventes por escena (semilla fija): viento y agua de ejemplo; adapta las bandas al tema (lluvia, ciudad, zumbido espacial, sala) |
 | `mix_audio.py` | EQ de música, ducking bajo la voz, efectos, llamadas reales y normalización a −14 LUFS en dos pasadas |
 
 Orden del pipeline: `tts_es419.py` → escribir `frases.json` (archivo, inicio, texto) → `mix_vo.py` → `gen_subs.py` → `gen_scenes.py` (el tuyo, con el kit) → `hyperframes lint/check` → seam gate → `make_music.py` → `make_ambience.py` → `mix_audio.py` → render.
@@ -117,10 +119,11 @@ Los detalles y las medidas están en `references/estilo-visual.md`.
 - **Ritmo.** Las tomas duran de 1 a 7 s. Cada dato aparece 0.05–0.1 s antes de su palabra. Una pausa breve (0.3–0.7 s) antes del dato climático.
 - **Recursos.**
   - Etiquetas con punto, línea guía y rótulo.
-  - Láminas de papel para escalas y mapas.
+  - Láminas de papel para escalas, mapas, líneas de tiempo y comparaciones.
   - Cifras grandes con contador.
+  - Citas con autor.
   - Tachado para corregir mitos.
-  - Sepia para el pasado, color para la recuperación.
+  - Sepia para el pasado, color para el presente.
 - **Tipografía y color.**
   - Oswald 700 en mayúsculas para los títulos.
   - Inter 700/900 para datos y subtítulos.
@@ -155,7 +158,7 @@ Los detalles y las medidas están en `references/estilo-visual.md`.
 
 ## Referencias
 
-- `references/guion-y-rigor.md`: plantilla de la Fase 1, fuentes, estructura en 8 actos más el cierre, presupuesto de palabras, licencias de imagen.
+- `references/guion-y-rigor.md`: plantilla de la Fase 1, fuentes por área, estructuras de actos por tipo de tema, presupuesto de palabras, licencias de imagen y archivos.
 - `references/estilo-visual.md`: medidas, CSS, tipos de toma, cámara, cortes, ledger y pantalla final.
-- `references/audio.md`: voz, `frases.json`, subtítulos, música por actos, ambiente, efectos, mezcla y sonidos reales.
-- `references/ejemplo-aguila-calva.md`: la película completa toma por toma, con tiempos, voz y efectos, y lo que se aprendió.
+- `references/audio.md`: voz, `frases.json`, subtítulos, música por actos y por tono del tema, ambiente, efectos, mezcla y sonidos reales.
+- `references/ejemplo-aguila-calva.md`: la película completa toma por toma, con tiempos, voz y efectos, y lo que se aprendió. Es de naturaleza, pero sirve de modelo de ritmo para cualquier tema.

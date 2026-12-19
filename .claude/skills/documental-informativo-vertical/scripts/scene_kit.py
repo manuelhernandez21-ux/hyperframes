@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kit de escenas para documentales verticales de naturaleza (HyperFrames, 1080x1920).
+"""Kit de escenas para documentales informativos verticales (HyperFrames, 1080x1920).
 
 Copia este archivo a <proyecto>/tools/ junto a tu gen_scenes.py y haz `from scene_kit import *`.
 Rutas: espera <proyecto>/video/assets/photos/*.jpg y <proyecto>/video/assets/voice/palabras.json.
@@ -9,6 +9,7 @@ Piezas:
 - cam(): Ken Burns lineal (#id-cam) + empujón de corte (#id-push): la cámara nunca se detiene.
 - rise / wipe / pop / draw_line / counter / draw_label: revelados en la palabra exacta de la voz.
 - label(), block(): rótulos con línea guía y bloques de texto.
+- bar_row/bar_in, timeline/timeline_in, quote: barras proporcionales, línea de tiempo vertical y citas.
 - end_card_shot(): pantalla final «Sígueme para más» + botones Seguir / Compartir + fundido.
 - scene_file(), write_scenes(): escriben compositions/<escena>.html.
 Ejemplo completo (9 escenas, 26 tomas): ejemplo_escenas_aguila.py.
@@ -292,6 +293,68 @@ def word_after(w, t0, host):
     Útil cuando la palabra se repite en el guion (p. ej. «más»)."""
     hit = next(d["t"] for d in WORDS if d["t"] >= t0 and d["w"].strip("«»\",.:;…¡!¿?").lower() == w.lower())
     return round(hit - host, 3)
+
+
+# ---------------------------------------------------------------- infografías genéricas (sobre papel o foto)
+def bar_row(sid, n, top, value, vmax, label_txt, value_txt, color=ACCENT, width=760, ink=True):
+    """Barra horizontal proporcional (value/vmax del ancho), con rótulo encima. Para comparar cantidades
+    o tamaños a escala. Revélala con bar_in(). ink=True: texto oscuro (sobre papel)."""
+    px = width * value / vmax
+    cls = "kick ink" if ink else "kick"
+    return (
+        f'<div id="{sid}-bar{n}" style="position:absolute;left:120px;top:{top}px;width:{px:.0f}px;height:34px;'
+        f'background:{color};border-radius:3px;transform-origin:0 50%"></div>'
+        f'<div id="{sid}-blab{n}" class="{cls}" style="left:120px;top:{top - 58}px;font-size:36px">{label_txt} '
+        f'<b style="font-family:Oswald;font-size:44px">{value_txt}</b></div>'
+    )
+
+
+def bar_in(sid, n, t, dur=0.6):
+    return (rise(f"#{sid}-blab{n}", t, dist=16, dur=0.3)
+            + f'tl.from("#{sid}-bar{n}",{{scaleX:0,duration:{dur},ease:"power2.out"}},{t + 0.05:.3f});')
+
+
+def timeline(sid, items, top=320, step=170, ink=True, color=ACCENT):
+    """Línea de tiempo vertical (cabe en 9:16): items = [("1963", "texto breve"), ...].
+    Cada hito tiene punto, año grande y texto; se revela con timeline_in(sid, i, t, step)."""
+    txt = "#1F1A14" if ink else "#fff"
+    out = [f'<svg id="{sid}-tl" class="leader" viewBox="0 0 {W} {H}" width="{W}" height="{H}">']
+    for i in range(1, len(items)):
+        y0, y1 = top + 30 + (i - 1) * step, top + 30 + i * step
+        out.append(f'<line id="{sid}-seg{i}" x1="150" y1="{y0}" x2="150" y2="{y1}" '
+                   f'style="stroke:{txt};stroke-width:4;opacity:.45"/>')
+    for i in range(len(items)):
+        out.append(f'<circle id="{sid}-dot{i}" cx="150" cy="{top + 30 + i * step}" r="13" '
+                   f'style="fill:{color};stroke:{txt};stroke-width:3"/>')
+    out.append("</svg>")
+    sh = "none" if ink else "0 2px 14px rgba(0,0,0,.55)"
+    for i, (year, text) in enumerate(items):
+        y = top + i * step
+        out.append(f'<div id="{sid}-hito{i}" style="position:absolute;left:190px;top:{y - 12}px;width:690px;'
+                   f'color:{txt};text-shadow:{sh}"><div style="font-family:Oswald;font-weight:700;font-size:64px;line-height:1">{year}</div>'
+                   f'<div style="font-family:Inter;font-weight:700;font-size:34px;line-height:1.2">{text}</div></div>')
+    return "".join(out)
+
+
+def timeline_in(sid, i, t, step=170):
+    """Revela el hito i en el segundo t: el tramo de línea llega a él, aparece el punto y sube el texto."""
+    js = ""
+    if i > 0:
+        js += draw_line(f"#{sid}-seg{i}", t - 0.35, step, dur=0.35)
+    js += (f'tl.from("#{sid}-dot{i}",{{scale:0,transformOrigin:"50% 50%",duration:0.3,ease:"back.out(1.6)"}},{t:.3f});'
+           + rise(f"#{sid}-hito{i}", t + 0.05, dist=20, dur=0.35))
+    return js
+
+
+def quote(sid, text, author, top=360, ink=False):
+    """Cita textual con su autor (solo citas verificadas, con fuente en la Fase 1).
+    Revélala con rise(f"#{sid}-q", t) y rise(f"#{sid}-qa", t2)."""
+    col = "#1F1A14" if ink else "#fff"
+    sh = "none" if ink else "0 2px 14px rgba(0,0,0,.55)"
+    return (f'<div style="position:absolute;left:120px;top:{top}px;width:768px;color:{col};text-shadow:{sh}">'
+            f'<div id="{sid}-q" style="font-family:Oswald;font-weight:700;font-size:64px;line-height:1.08">'
+            f'<span style="color:{ACCENT}">«</span>{text}<span style="color:{ACCENT}">»</span></div>'
+            f'<div id="{sid}-qa" style="margin-top:22px;font-family:Inter;font-weight:700;font-size:38px">— {author}</div></div>')
 
 
 # ---------------------------------------------------------------- pantalla final (CTA)

@@ -34,7 +34,20 @@ Las escenas leen `palabras.json`. Cuando regeneres la voz, comprueba con un diff
 
 La expresión se controla con rampas CC11 (`ramp`).
 
-Arco por acto (re menor → re mayor), el que funcionó:
+**El tono según el tema:**
+
+| Tema | Tonalidad y color | Instrumentos que mandan |
+|---|---|---|
+| Naturaleza, asombro | Menor → mayor (re menor → re mayor) | Arpa, cuerdas, trompa, coro al final |
+| Historia, épica o guerra | Menor, pulso marcado | Timbal, chelo en ostinato, trompa, cuerdas graves |
+| Misterio, crimen, enigma | Menor con acordes suspendidos, tempo lento (60–66 bpm) | Pad de cuerdas, piano grave y escaso, violines agudos en trémolo |
+| Ciencia, espacio | Mayor o modal, acordes abiertos (sus2, sus4) | Pad, arpa o piano en arpegios, coro suave |
+| Tecnología, inventos | Mayor, pulso constante (80–90 bpm) | Piano en ostinato, cuerdas en pizzicato (GM 45), golpe de timbal en los hitos |
+| Salud, cuerpo humano | Mayor, cálido, sin dramatismo | Piano, cuerdas suaves |
+
+Cambia los programas GM en `CH` y las progresiones en `CHORDS`. Los helpers (`chord`, `arpeggio`, `ostinato`, `roll`, `ramp`, `prog`) sirven para cualquier estilo.
+
+**Arco por acto del águila calva (re menor → re mayor), el que funcionó:**
 
 | Acto | Música |
 |---|---|
@@ -51,11 +64,21 @@ Escribe la música **después** de fijar los tiempos de la voz: los acentos caen
 
 ## Ambiente
 
-`make_ambience.py`:
+`make_ambience.py` trae dos capas de ejemplo:
 - **Viento:** ruido rosa de 150–1400 Hz con ráfagas y un silbido suave.
 - **Agua:** oleaje grave más chapoteo agudo.
 
-Las envolventes `(segundo, ganancia)` siguen las escenas: viento fuerte en vuelos, gancho, declive y cierre; agua solo donde hay agua en pantalla. La semilla es fija, así que sale igual en cada render. Sirve para cualquier tema; cambia las bandas si necesitas selva, lluvia u oleaje.
+Las envolventes `(segundo, ganancia)` siguen las escenas; la semilla es fija, así que sale igual en cada render. El ambiente va siempre por debajo de la música y solo donde la imagen lo justifica. Recetas para otros temas, con las mismas funciones `band`, `pink`, `slow` y `env`:
+
+| Ambiente | Receta |
+|---|---|
+| Lluvia | ruido blanco 1–8 kHz constante + gotas: ruido 2–6 kHz con envolvente de impulsos aleatorios (rng con semilla) |
+| Ciudad o multitud lejana | ruido rosa 100–900 Hz con ráfagas lentas, nivel bajo; nada de voces sintéticas |
+| Espacio, laboratorio | zumbido: senos de 55 y 110 Hz muy suaves + ruido 200–500 Hz casi plano |
+| Sala o archivo antiguo | ruido 300–3000 Hz muy bajo + crepitar: impulsos cortos de 2–8 kHz (disco antiguo) bajo fotos de época |
+| Fuego | ruido 200–2000 Hz con chasquidos (impulsos 3–7 kHz) |
+
+Si no encaja ninguno, mejor sin ambiente que uno que distraiga.
 
 ## Efectos (discretos)
 
@@ -71,15 +94,20 @@ Usa la paleta de la skill `media-use` de HyperFrames (licencia Pixabay). `mix_au
 
 Cada efecto cae en el mismo fotograma que su causa visual. Menos es más: unos 18 efectos en 90 s.
 
-## Sonidos reales del animal
+## Sonidos reales del tema
 
-- **Solo grabaciones reales de la especie:**
-  - NPS Sound Library (dominio público).
-  - USFWS y NOAA (dominio público).
-  - Wikimedia Commons (verifica la licencia de cada archivo).
-  - xeno-canto (cada grabación tiene su licencia CC; evita NC si el canal se monetiza).
-  - Macaulay Library no es libre.
-- **Huecos típicos:** uno en el gancho (~0.9 s) y otro tras la última palabra del documental.
+El sonido del protagonista es una grabación real y libre. Fuentes según el tema:
+
+| Tema | Fuentes |
+|---|---|
+| Animales | NPS Sound Library, USFWS y NOAA (dominio público); Wikimedia Commons (verifica cada licencia); xeno-canto (CC por grabación; evita NC si el canal se monetiza). Macaulay Library no es libre |
+| Espacio | NASA Audio y Sounds (dominio público): despegues, comunicaciones de misiones, sonificaciones |
+| Historia | Discursos y grabaciones de archivo en la Biblioteca del Congreso, National Archives, Internet Archive (verifica la licencia de cada ítem), Wikimedia Commons |
+| Máquinas y lugares | Wikimedia Commons, Freesound (solo CC0 o CC BY), grabaciones propias del usuario |
+
+Reglas:
+- No hagas pasar una recreación por una grabación auténtica: si no hay audio real de un hecho, no lo inventes. El ambiente genérico sí puede ser sintético.
+- **Huecos típicos:** uno en el gancho (~0.9 s) y otro tras la última palabra del documental. En historia, un fragmento corto de un discurso real (2–4 s) puede ir en el acto del giro, con la voz de la narradora callada.
 - **Cómo se usan:** `mix_audio.py` coloca los dos primeros archivos de `video/assets/audio/llamadas/` en esos huecos, con un pasa-altos de 300 Hz y volumen 0.45–0.55. Ajusta los segundos en `call_cues`.
 - **Si la descarga falla** (429 o bloqueo): no lo resuelvas con síntesis. Pide al usuario los archivos concretos (título exacto de la página de Commons y licencia) y vuelve a mezclar cuando los suba.
 

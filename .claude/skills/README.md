@@ -56,10 +56,12 @@ normal `npx skills add` discovery and from `npx skills add ... --all`. A named
 opts internal skills into normal discovery and bulk installation. This does not
 change local agent discovery.
 
-## Documental de naturaleza vertical
+## Documental informativo vertical
 
-`documental-naturaleza-vertical` produce documentales cortos de vida silvestre
-en 9:16 para TikTok (fotos reales con cámara, voz Kokoro es-419, subtítulos
-palabra por palabra, música MIDI orquestal, ambiente, mezcla con ducking y
-pantalla final «Sígueme / Comparte»), en 6 fases con aprobación. Nació del
-proyecto `proyectos/aguila-calva/`; sus scripts reproducen ese video.
+`documental-informativo-vertical` produce videos informativos cortos en 9:16
+para TikTok sobre cualquier tema (naturaleza, historia, ciencia, lugares,
+inventos, curiosidades): fotos reales o de archivo con cámara, voz Kokoro
+es-419, subtítulos palabra por palabra, mapas, líneas de tiempo, barras y
+citas, música MIDI orquestal, ambiente, mezcla con ducking y pantalla final
+«Sígueme / Comparte», en 6 fases con aprobación. Nació del proyecto
+`proyectos/aguila-calva/`; sus scripts reproducen ese video.

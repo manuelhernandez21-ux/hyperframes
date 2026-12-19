@@ -39,15 +39,18 @@ Legibilidad sobre la foto:
 1. **Foto con Ken Burns:** el caso base. Escala 1.0 → 1.04–1.08 en la toma; hasta 1.16 si la cámara va hacia el ojo.
 2. **Etiquetas:** `label(sid, n, ancla, punto_texto, "TEXTO")` y luego `draw_label(sid, n, t)`. El punto aparece, la línea se dibuja y llega el rótulo. Que la línea no cruce otro texto.
 3. **Lámina de papel** (`paper=True`): toda la lámina va dentro de la cámara.
-   - Barras a escala (1 m = 300 px) que crecen con `scaleX`.
+   - Barras proporcionales con `bar_row(sid, n, top, valor, máximo, rótulo, valor_txt)` y `bar_in(sid, n, t)`, que crecen con `scaleX`. Sirven para tamaños a escala, poblaciones, precios, distancias. Separa las barras 140 px.
    - Mapas que se revelan con `wipe` en el sentido de lo que se dice (de norte a sur).
    - Diagramas con cotas (`draw_line`).
 4. **Cifra grande:** `pop` con la palabra y `counter(sel, t, a, b)` para subir de la cifra mínima a la actual, con separador de miles.
 5. **Corrección de un mito:** palabra con `.strike`, la barra se dibuja (`scaleX` 0→1) con la palabra que corrige, una pausa y la verdad aterriza con `pop`.
 6. **Pasado y presente:** sepia y una grieta dibujada en las amenazas; vuelve el color con la recuperación.
-7. **Llegada final** (E8): la cámara se aleja (1.12 → 1.0) y el animal se hace pequeño en su paisaje. Es el único movimiento hacia atrás de la película.
-8. **Pantalla final** (E9): `end_card_shot()`.
-   - Usa una foto del animal mirando a cámara, con el título arriba.
+7. **Línea de tiempo** (historia, inventos, descubrimientos, la conservación de una especie): `timeline(sid, [("1963", "texto"), …], top, step=170)` sobre papel. Revela cada hito con `timeline_in(sid, i, t)` en la palabra del año. Máximo 4–5 hitos por toma; si hay más, parte en dos tomas.
+8. **Cita** (historia, ciencia, personajes): `quote(sid, "texto", "Autor, año", top)` sobre foto oscurecida (`shade_top` o `.dim` al 0.4) o sobre papel (`ink=True`). La cita llega con `rise` al empezar a decirla y el autor 0.5–0.8 s después. Solo citas verificadas, de 25 palabras como mucho.
+9. **Foto de archivo:** las fotos antiguas en blanco y negro o sepia van tal cual (no las colorees). Para el pasado de un tema actual, `sepia=True`. El paso al color marca el presente.
+10. **Llegada final** (E8): la cámara se aleja (1.12 → 1.0) y el protagonista se hace pequeño en su contexto (paisaje, ciudad, planeta). Es el único movimiento hacia atrás de la película.
+11. **Pantalla final** (E9): `end_card_shot()`.
+   - Usa la foto protagonista del tema: un animal o una persona mirando a cámara, el objeto o el lugar icónico. Deja aire arriba para el título.
    - La cámara sigue entrando (1.0 → 1.08).
    - «Sígueme» llega con «sígueme», «para más» con «para», el botón Seguir con «más» y Compartir con «comparte».
    - Después de la voz, ~3 s de aire con el acorde final y fundido a negro de 1.3 s.
