@@ -18,6 +18,7 @@ A = os.path.join(ROOT, "assets", "audio")
 SFX = ("/root/.claude/plugins/synced/08460ef2-e1a3-42fe-b83c-b5c03e41c7b4_42dfec1e-468b-4eda-9278-8213d683d29b/"
        "hyperframes/skills/hyperframes/media-use/audio/assets/sfx")
 END = 100.0
+MUSIC_DB = -6.0  # volumen de la música de fondo (dB); más negativo = más baja
 WORDS = json.load(open(os.path.join(ROOT, "assets", "voice", "palabras.json"), encoding="utf-8"))
 
 
@@ -58,7 +59,7 @@ mu = add(os.path.join(A, "musica.wav"))
 wi = add(os.path.join(A, "viento.wav"))
 wa = add(os.path.join(A, "agua.wav"))
 filt.append(f"[{vo}:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:{END},asplit=2[vo][sc]")
-filt.append(f"[{mu}:a]highpass=f=38,bass=g=-5:f=110,equalizer=f=2600:t=o:w=1.4:g=-4,acompressor=threshold=0.08:ratio=3:attack=30:release=400:makeup=1.3[mu]")
+filt.append(f"[{mu}:a]highpass=f=38,bass=g=-5:f=110,equalizer=f=2600:t=o:w=1.4:g=-4,acompressor=threshold=0.08:ratio=3:attack=30:release=400:makeup=1.3,volume={MUSIC_DB}dB[mu]")
 filt.append(f"[{wi}:a]highpass=f=120,volume=0.16[wi]")
 filt.append(f"[{wa}:a]volume=0.20[wa]")
 mixin += ["[mu]", "[wi]", "[wa]"]
