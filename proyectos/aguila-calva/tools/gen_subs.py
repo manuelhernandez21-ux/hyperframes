@@ -20,13 +20,15 @@ for m in re.finditer(r"^## Frame (\d+): .*?\(([\d.]+)-([\d.]+)s\)\n(.*?)(?=^## |
         frames.append((float(a), float(b), vo.group(1)))
 
 # Frases ya grabadas (assets/voice/frases.json): tiempos reales de la voz; el resto, estimado.
-pad, rec_file = {}, {}
+pad, rec_file, rec_words = {}, {}, {}
 fj = os.path.join(ROOT, "assets", "voice", "frases.json")
 if os.path.exists(fj):
     import json
     recj = json.load(open(fj, encoding="utf-8"))
     rec = [(p["start"], p["end"], p["text"]) for p in recj]
     rec_file = {(p["start"], p["end"], p["text"]): os.path.join(ROOT, "assets", "voice", "frases", p["file"]) for p in recj}
+    # tiempos reales por palabra (fit_voice.py, desde las marcas de ElevenLabs), relativos a la frase
+    rec_words = {(p["start"], p["end"], p["text"]): p["words"] for p in recj if p.get("words")}
     until = max(e for _, e, _ in rec)
     frames = rec + [f for f in frames if f[0] >= until - 0.01]
     pad = {f: (0.0, 0.0) for f in rec}
@@ -62,6 +64,11 @@ words = []  # (texto, inicio, fin)
 for fr in frames:
     start, end, text = fr
     toks = text.replace("…", " ").split()
+    if fr in rec_words:
+        for tok, (_, a, b) in zip(toks, rec_words[fr]):
+            words.append((tok, start + a, start + b))
+        words.append(None)
+        continue
     # grabadas: cada coma o dos puntos se ancla a la pausa real de la voz más cercana a su
     # posición estimada (por sílabas); si no hay una a menos de 0.45 s, queda la estimación
     if fr in rec_file:
