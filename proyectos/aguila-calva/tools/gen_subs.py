@@ -120,8 +120,10 @@ for w in words:
 html, js = [], []
 for gi, g in enumerate(groups):
     gs, ge = g[0][1], g[-1][2] + 0.12
-    if gi + 1 < len(groups):
-        ge = min(ge, groups[gi + 1][0][1])
+    gs = round(gs, 2)
+    if gi + 1 < len(groups):  # termina un fotograma antes del siguiente grupo: nunca dos a la vez
+        ge = min(ge, round(groups[gi + 1][0][1], 2) - 0.04)
+    ge = round(ge, 2)
     spans = []
     for wi, (tok, ws, we) in enumerate(g):
         wid = f"sw{gi}-{wi}"
