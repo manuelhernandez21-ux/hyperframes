@@ -85,7 +85,7 @@ Las fotos se refieren por clave (p01–p11); ver `../FOTOS-PARA-SUBIR.md`.
 
 ## E8 Cierre (58–62 s)
 ### Frame 13: f13 Ícono (58.0–62.0s)
-- photo: p11 (fastback 1967 de atrás, las tres luces traseras)
+- photo: p11 (fastback GT verde 1967, tres cuartos de frente; foto del usuario)
 - camera: ALEJAMIENTO 1.12→1.00 (la llegada del documental)
 - text: «ÍCONO» + «DESDE 1967»; créditos pequeños de imágenes
 - voiceover: "Más de medio siglo después, sigue siendo un ícono."

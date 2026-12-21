@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #ede6d6;
+        --ink: #ffffff;
+        --ink-paper: #1f1a14;
+        --accent: #f2b705;
+        --font-display: "Oswald", sans-serif;
+        --font-body: "Inter", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #14110d;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font-body);
+      }
+      #stage-ground {
+        position: absolute;
+        inset: 0;
+        background: #14110d;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="67"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="stage-ground"></div>
+      <div id="e1" data-composition-id="e1" data-composition-src="compositions/e1-gancho.html" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e2" data-composition-id="e2" data-composition-src="compositions/e2-origen.html" data-start="5" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e3" data-composition-id="e3" data-composition-src="compositions/e3-competencia.html" data-start="14" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e4" data-composition-id="e4" data-composition-src="compositions/e4-rediseno.html" data-start="21" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e5" data-composition-id="e5" data-composition-src="compositions/e5-versiones.html" data-start="34" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e6" data-composition-id="e6" data-composition-src="compositions/e6-shelby.html" data-start="42" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e7" data-composition-id="e7" data-composition-src="compositions/e7-eleanor.html" data-start="50" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e8" data-composition-id="e8" data-composition-src="compositions/e8-cierre.html" data-start="58" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e9" data-composition-id="e9" data-composition-src="compositions/e9-final.html" data-start="62" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
