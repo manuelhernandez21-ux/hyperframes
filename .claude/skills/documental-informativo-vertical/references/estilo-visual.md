@@ -4,7 +4,7 @@
 
 - 1080×1920, fondo `#14110d` (el `#stage-ground` del host evita destellos blancos en los cortes).
 - **Zona segura de TikTok:** texto en y 288–1248 y x 120–888. Por debajo de y 840, el ancho baja hasta x 780 por los botones laterales. Lo que pase de y ≈ 1250 lo tapan la descripción y la barra de TikTok. Ahí solo van los créditos, que son secundarios (`data-layout-ignore`).
-- **Subtítulos:** caja `left:120px; width:660px; bottom:672px`, centrados, Inter 900, 58 px, blancos con la palabra dicha en `#F2B705`. Fondo `rgba(10,8,5,.42)` con radio de 6 px. Grupos de hasta 4 palabras; se cortan en la puntuación.
+- **Subtítulos:** caja `left:140px; width:800px; bottom:480px` (centrada en x 540, borde inferior en y ≈ 1440: por debajo de títulos y rótulos, que viven en y 288–1248, y por encima de la descripción de TikTok), texto centrado, Inter 900, 58 px, blancos con la palabra dicha en `#F2B705`. Fondo `rgba(10,8,5,.42)` con radio de 6 px. Grupos de hasta 4 palabras; se cortan en la puntuación.
 
 ## Tipografía y color
 

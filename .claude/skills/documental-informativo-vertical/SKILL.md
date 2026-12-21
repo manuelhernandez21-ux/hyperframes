@@ -130,7 +130,7 @@ Los detalles y las medidas están en `references/estilo-visual.md`.
   - Inter 700/900 para datos y subtítulos.
   - Acento amarillo `#F2B705`, papel `#EDE6D6`.
   - Texto mínimo de 28 px.
-- **Zona segura de TikTok.** Texto en y 288–1248 y x 120–888. Subtítulos con `bottom: 672px`.
+- **Zona segura de TikTok.** Títulos y rótulos en y 288–1248 y x 120–888. Subtítulos debajo, centrados en x 540: caja `left:140px; width:800px; bottom:480px`, para que nunca tapen la imagen ni los rótulos.
 
 ## Entorno: lo que suele fallar
 

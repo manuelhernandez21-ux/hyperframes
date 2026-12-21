@@ -127,7 +127,7 @@ for gi, g in enumerate(groups):
 out = f"""<template>
   <style>
     #root{{position:absolute;inset:0;pointer-events:none}}
-    .grp{{position:absolute;left:120px;width:660px;bottom:672px;text-align:center;
+    .grp{{position:absolute;left:140px;width:800px;bottom:480px;text-align:center;
       font-family:"Inter",sans-serif;font-weight:900;font-size:58px;line-height:1.12;color:#fff;
       text-shadow:0 0 3px rgba(0,0,0,.9),0 3px 12px rgba(0,0,0,.75);overflow:visible}}
     .scrim{{background:rgba(10,8,5,.42);padding:4px 14px;border-radius:6px;
