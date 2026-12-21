@@ -44,21 +44,18 @@ def word(w, n=1):
 # Abajo, los del águila calva como ejemplo.
 cues = [
     ("whoosh-cinematic", 0.0, 0.22),
-    # etiquetas anatómicas y rótulos: un tic suave cuando se dibuja cada línea
-    ("click-soft", word("no") - 0.05, 0.32), ("click-soft", word("no") + 0.25, 0.32), ("click-soft", word("no") + 0.55, 0.32),
-    ("whoosh-short", word("palabra") - 0.05, 0.30),           # tachado de BALD
-    ("click-soft", word("alas") + 0.1, 0.28),                  # la regla se tiende
-    ("click-soft", word("machos") - 0.15, 0.28), ("click-soft", word("machos") + 0.2, 0.28), ("click-soft", word("rozan") + 0.05, 0.32),
-    ("click-soft", word("ganchudo") - 0.2, 0.30), ("click-soft", word("garras") - 0.05, 0.30),
-    ("click-soft", word("hasta"), 0.28),                       # NORTE DE MÉXICO
-    ("whoosh-short", word("roba") - 0.1, 0.32),
-    ("click-soft", word("pescadora") - 0.15, 0.28),
-    ("click-soft", word("tres") - 0.1, 0.26), ("click-soft", word("seis") - 0.1, 0.26),
-    ("impact-bass-1", word("cuatrocientas") - 0.05, 0.50),    # 417
-    ("impact-bass-2", word("hoy") - 0.1 + 1.4, 0.38),          # el contador llega a 71,400
+    ("impact-bass-1", word("vendió") - 0.03, 0.2),          # la barra de ventas crece
+    ("click-soft", word("Chevrolet") - 0.1, 0.30),           # etiqueta del Camaro
+    ("whoosh-short", word("carrocería") + 0.05, 0.26),       # la cota «más ancho» se abre
+    ("click-soft", word("390") - 0.1, 0.30),                 # etiqueta del motor
+    ("impact-bass-2", word("320") - 0.05, 0.2),             # 320 hp
+    ("whoosh-short", 39.0, 0.20), ("whoosh-short", 39.8, 0.20), ("whoosh-short", 41.1, 0.22),  # montaje de versiones
+    ("impact-bass-1", word("GT500") - 0.05, 0.2),
+    ("impact-bass-2", word("355") - 0.05, 0.2),             # 355 hp
+    ("impact-bass-1", word("Eleanor") - 0.05, 0.2),
 ]
 calls = sorted(glob.glob(os.path.join(A, "llamadas", "*.*")))
-call_cues = list(zip(calls[:2], [0.9, word("volar") + 0.9], [0.55, 0.45]))
+call_cues = list(zip(calls[:1], [0.0], [0.6]))  # arranque real de un V8, si el usuario lo sube
 
 inputs, filt, mixin = [], [], []
 
@@ -70,17 +67,13 @@ def add(path):
 
 vo = add(os.path.join(ROOT, "assets", "voice", "narracion.wav"))
 mu = add(os.path.join(A, "musica.wav"))
-wi = add(os.path.join(A, "viento.wav"))
-wa = add(os.path.join(A, "agua.wav"))
 filt.append(f"[{vo}:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:{END},asplit=2[vo][sc]")
-filt.append(f"[{mu}:a]highpass=f=38,bass=g=-5:f=110,equalizer=f=2600:t=o:w=1.4:g=-4,acompressor=threshold=0.08:ratio=3:attack=30:release=400:makeup=1.3[mu]")
-filt.append(f"[{wi}:a]highpass=f=120,volume=0.16[wi]")
-filt.append(f"[{wa}:a]volume=0.20[wa]")
-mixin += ["[mu]", "[wi]", "[wa]"]
+filt.append(f"[{mu}:a]highpass=f=38,bass=g=-5:f=110,equalizer=f=2600:t=o:w=1.4:g=-4,acompressor=threshold=0.08:ratio=3:attack=30:release=400:makeup=1.3,volume=-6dB[mu]")  # música 6 dB más baja (preferencia del usuario en el video anterior)
+mixin += ["[mu]"]
 for i, (name, at, vol) in enumerate(cues):
     k = add(os.path.join(SFX, name + ".mp3"))
     ms = max(0, int(round(at * 1000)))
-    filt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{i}]")
+    filt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:1.1,afade=t=out:st=0.5:d=0.6,volume={vol},adelay={ms}|{ms}[s{i}]")
     mixin.append(f"[s{i}]")
 for i, (path, at, vol) in enumerate(call_cues):
     k = add(path)
