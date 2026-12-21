@@ -21,23 +21,13 @@ SRC = os.path.join(V, "frases-rafael")
 SR = 44100
 PAUSA = 0.2      # pausa interna máxima (s)
 GAP = 0.15       # separación mínima entre frases (s)
-CUTS = [0, 6, 17, 29, 37.5, 50.5, 66, 82, 93, 100]
+CUTS = [0, 7.4, 12.45, 18.4, 100]
 
 # segundo de inicio de cada frase en el guion (frases.json se reescribe; esto no)
-ORIG = dict(q1=0.3, q2=3.4, q3=6.2, q4=9.1, q5=11.55, q6=12.9, r1=17.2, r2=23.6, r3=29.3, r4=37.8, r5=41.7,
-            r6=44.8, r7=50.8, r8=57.2, r9=60.8, r10=66.4, r11=76.6, r12=82.6, c1=93.45)
+ORIG = dict(m1=0.3, m2=7.55, m3=12.6)
 
 # inicio mínimo y tempo por frase (lo no listado: su inicio en ORIG y tempo 1)
-PLAN = {
-    "q3": dict(start=6.05, tempo=1.09, gap=0.12),
-    "q4": dict(start=0, tempo=1.09, gap=0.12),
-    "q5": dict(start=0, tempo=1.09, gap=0.12),
-    "q6": dict(start=0, tempo=1.09, gap=0.12, spill=0.4),  # puede cruzar el corte de E3 0.4 s
-    "r1": dict(tempo=1.06),               # para que "Pico"/"garras" caigan en sus planos (f06, f07)
-    "r3": dict(start=29.15, tempo=1.03),
-    "r4": dict(start=37.55, tempo=1.05),  # "Carroña" tiene que verse antes del corte a f13
-    "r5": dict(tempo=1.05),
-}
+PLAN = {}
 
 
 def decode(path):

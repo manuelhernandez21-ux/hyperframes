@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scene_kit import *  # noqa: F401,F403
-from scene_kit import ACCENT, H, P, W, block, bar_row, label, ph, pt, write_scenes, ICON_FOLLOW, ICON_SHARE, PILL_CSS
+from scene_kit import cam, rise, pop, wipe, bar_in, word, draw_line, ACCENT, H, P, W, block, bar_row, label, ph, pt, write_scenes, ICON_FOLLOW, ICON_SHARE, PILL_CSS
 
 # Muestra de subtítulo en la posición nueva (más abajo y centrado), solo para el storyboard.
 SUB_CSS = """
@@ -53,24 +53,35 @@ ph("p11", pos=(0.35, 0.6), focus=(0.3, 0.62))             # fastback GT verde '6
 END = dict(src="p01", pos=(0.33, 0.55), focus=(0.25, 0.55))
 
 # ---------------------------------------------------------------- tomas (tiempos relativos a su escena)
-f01 = dict(id="f01", start=0, dur=5.0, photo=P["p01"], shade_top=True, over=[
-    block("f01", 1, '<span style="display:block">MUSTANG</span><span class="acc" style="display:block;font-size:220px;line-height:.9">’67</span>',
+E1, E2 = 0.0, 7.2  # inicio absoluto de cada escena animada (para word())
+f01 = dict(id="f01", start=0, dur=7.2, photo=P["p01"], shade_top=True, over=[
+    block("f01", 1, '<span style="display:block">MUSTANG</span><span id="f01-yr" class="acc" style="display:block;font-size:220px;line-height:.9">’67</span>',
           top=300, cls="title xl"),
-    block("f01", 2, "El año en que tuvo que crecer", top=640, cls="kick"),
-    sub("para que le cupiera un motor gigante.", "gigante."),
+    block("f01", 2, '<span style="background:rgba(10,8,5,.55);padding:4px 14px;border-radius:6px">El año en que tuvo que crecer</span>', top=640, cls="kick"),
+], anim=[
+    cam("f01", 0, 7.2, 1.0, 1.10, entry=False),
+    rise("#f01-t2", word("agrandar", E1) - 0.1),
 ])
 
-f02 = dict(id="f02", start=0, dur=4.8, photo=P["p02"], shade_top=True, over=[
-    block("f02", 1, "1964", top=300, cls="big"),
-    block("f02", 2, "Feria Mundial de Nueva York", top=510, cls="kick"),
-    sub("en la Feria Mundial de Nueva York.", "Feria"),
+f02 = dict(id="f02", start=0, dur=5.1, photo=P["p02"], shade_top=True, over=[
+    block("f02", 1, "1964", top=320, cls="big"),
+    block("f02", 2, "Feria Mundial de Nueva York", top=530, cls="kick"),
+], anim=[
+    cam("f02", 0, 5.1, 1.0, 1.07),
+    pop("#f02-t1", word("1964", E2) - 0.1),
+    rise("#f02-t2", word("Feria", E2) - 0.08),
 ])
-f03 = dict(id="f03", start=4.8, dur=4.2, paper=True, over=[
+f03 = dict(id="f03", start=5.1, dur=5.9, paper=True, over=[
     block("f03", 1, "PRIMER AÑO", top=330, cls="title ink"),
     bar_row("f03", 1, 620, 100000, 418000, "Pronóstico de Ford", "~100,000", color="#8a8170"),
     bar_row("f03", 2, 800, 418000, 418000, "Vendidos", "~418,000"),
     block("f03", 3, "Abr 1964 – abr 1965 · The Henry Ford, Hagerty", top=960, cls="note ink"),
-    sub("vendió más de cuatrocientos mil.", "vendió"),
+], anim=[
+    cam("f03", 5.1, 5.9, 1.0, 1.05),
+    rise("#f03-t1", 5.25),
+    bar_in("f03", 1, word("100,000", E2) - 0.1),
+    bar_in("f03", 2, word("vendió", E2) - 0.05, dur=1.1),
+    rise("#f03-t3", word("100,000", E2) + 0.4, dist=16),
 ])
 
 f04 = dict(id="f04", start=0, dur=7.0, photo=P["p03"], shade_top=True, over=[
@@ -145,8 +156,8 @@ f14 = dict(id="f14", start=0, dur=5.0, photo=dict(END, bg="#000"), shade_top=Tru
 ])
 
 SCENES = {
-    "e1-gancho": (5.0, [f01], SUB_CSS),
-    "e2-origen": (9.0, [f02, f03], SUB_CSS),
+    "e1-gancho": (7.2, [f01], SUB_CSS),
+    "e2-origen": (11.0, [f02, f03], SUB_CSS),
     "e3-competencia": (7.0, [f04], SUB_CSS),
     "e4-rediseno": (13.0, [f05, f06], SUB_CSS),
     "e5-versiones": (8.0, [f07, f08, f09, f10], SUB_CSS),
