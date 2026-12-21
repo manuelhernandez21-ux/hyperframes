@@ -47,7 +47,9 @@ ph("p03", pos=(0.72, 0.55), focus=(0.83, 0.52))           # Camaro 1967
 ph("p04", pos=(0.33, 0.6), focus=(0.3, 0.6))              # fastback GT negro '67 de frente
 ph("p05", pos=(0.45, 0.45), focus=(0.44, 0.28))           # vano del motor 390
 ph("p06", pos=(0.62, 0.55), focus=(0.62, 0.55))           # hardtop (cupé) '67
+ph("p07", pos=(0.36, 0.55), focus=(0.3, 0.55))            # convertible '67 azul
 ph("p08", pos=(0.33, 0.6), focus=(0.3, 0.6))              # fastback GT rojo '67
+ph("p09", mode="fitw", zoom=1.6, dx=100, top=600, focus=(0.4, 0.6), feather=8)  # Shelby GT500 '67 original
 ph("p10", mode="fitw", zoom=1.55, dx=40, focus=(0.5, 0.6), feather=10)  # Eleanor (réplica), de perfil
 ph("p11", pos=(0.35, 0.6), focus=(0.3, 0.62))             # fastback GT verde '67 (cierre)
 END = dict(src="p01", pos=(0.33, 0.55), focus=(0.25, 0.55))
@@ -143,10 +145,9 @@ f06 = dict(id="f06", start=5.5, dur=8.0, photo=P["p05"], shade_top=True, over=[
 f07 = dict(id="f07", start=0, dur=1.7, photo=P["p06"], shade_top=True, over=[
     block("f07", 1, "CUPÉ", top=300, cls="title xl"),
 ], anim=[cam("f07", 0, 1.7, 1.0, 1.05), pop("#f07-t1", at("cupé", "e5", -0.12), dur=0.35)])
-f08 = dict(id="f08", start=1.7, dur=0.8, paper=True, over=[
-    block("f08", 1, "CONVERTIBLE", top=820, cls="title xl ink", extra="text-align:center;left:0;width:1080px;font-size:120px"),
-    block("f08", 2, "1967", top=960, cls="kick ink", extra="text-align:center;left:0;width:1080px"),
-], anim=[cam("f08", 1.7, 0.8, 1.0, 1.04)])
+f08 = dict(id="f08", start=1.7, dur=0.8, photo=P["p07"], shade_top=True, over=[
+    block("f08", 1, "CONVERTIBLE", top=300, cls="title xl"),
+], anim=[cam("f08", 1.7, 0.8, 1.0, 1.04), pop("#f08-t1", at("convertible", "e5", -0.12), dur=0.3)])
 f09 = dict(id="f09", start=2.5, dur=1.3, photo=P["p08"], shade_top=True, over=[
     block("f09", 1, "FASTBACK", top=300, cls="title xl"),
 ], anim=[cam("f09", 2.5, 1.3, 1.0, 1.05), pop("#f09-t1", at("fastback", "e5", -0.12), dur=0.35)])
@@ -168,22 +169,21 @@ f10 = dict(id="f10", start=3.8, dur=4.2, paper=True, over=[
     rise("#f10-t3", at("472,000", "e5", 0.6), dist=14),
 ])
 
-# ---------------------------------------------------------------- E6 Shelby (lámina: no hay foto de un GT500 original)
-f11 = dict(id="f11", start=0, dur=8.5, paper=True, over=[
-    block("f11", 1, "CARROLL SHELBY", top=320, cls="kick ink"),
-    block("f11", 2, 'SHELBY <span style="color:#A97D00">GT500</span>', top=380, cls="title xl ink", extra="font-size:112px;white-space:nowrap"),
-    block("f11", 3, "AÑO MODELO 1967", top=530, cls="kick ink", extra="font-size:34px;opacity:.75"),
-    '<div id="f11-band" style="position:absolute;left:120px;top:610px;width:840px;height:10px;background:#F2B705;transform-origin:0 50%"></div>',
-    block("f11", 4, "V8 428", top=680, cls="title ink", extra="font-size:120px"),
-    block("f11", 5, "7.0 litros", top=830, cls="kick ink", extra="font-size:52px"),
-    block("f11", 6, '<span id="f11-hp">355</span> <span style="font-size:80px">hp</span>', top=910, cls="big",
-          extra="color:#1F1A14;text-shadow:none;font-size:200px"),
-    block("f11", 7, "brutos", top=1110, cls="note ink"),
+# ---------------------------------------------------------------- E6 Shelby (foto de un GT500 1967 original)
+f11 = dict(id="f11", start=0, dur=8.5, photo=P["p09"], over=[
+    '<div style="position:absolute;left:0;right:0;top:0;height:1000px;background:linear-gradient(#0b0906 0%,#0b0906 80%,rgba(11,9,6,0) 100%)"></div>',
+    block("f11", 1, "CARROLL SHELBY · 1967", top=300, cls="kick"),
+    block("f11", 2, 'SHELBY <span style="color:#F2B705">GT500</span>', top=350, cls="title xl", extra="font-size:112px;white-space:nowrap"),
+    '<div id="f11-band" style="position:absolute;left:120px;top:500px;width:840px;height:10px;background:#F2B705;transform-origin:0 50%"></div>',
+    block("f11", 4, "V8 428", top=540, cls="title", extra="font-size:96px;white-space:nowrap"),
+    block("f11", 5, "7.0 litros", top=572, left=460, width=420, cls="kick", extra="font-size:52px"),
+    block("f11", 6, '<span id="f11-hp">355</span> <span style="font-size:72px">hp</span>', top=660, cls="big",
+          extra="font-size:170px;white-space:nowrap"),
+    block("f11", 7, "brutos", top=770, left=600, width=300, cls="kick", extra="font-size:40px"),
 ], anim=[
     cam("f11", 0, 8.5, 1.0, 1.06),
     rise("#f11-t1", at("Carroll", "e6", -0.1), dist=16),
     pop("#f11-t2", at("GT500", "e6", -0.1)),
-    rise("#f11-t3", at("GT500", "e6", 0.25), dist=14),
     grow("#f11-band", at("GT500", "e6", 0.3), dur=0.6, origin="0% 50%"),
     rise("#f11-t4", at("V8", "e6", -0.1)),
     rise("#f11-t5", at("siete", "e6", -0.1), dist=16),
@@ -218,7 +218,7 @@ f13 = dict(id="f13", start=0, dur=4.0, photo=P["p11"], shade_top=True, over=[
 # ---------------------------------------------------------------- E9 final
 f14, END_CSS = end_card_shot("f14", dict(END, bg="#000"), T["e9"], dur=6.1)
 
-PAPER_CSS = "#f03-cam,#f03-push,#f08-cam,#f08-push,#f10-cam,#f10-push,#f11-cam,#f11-push{transform-origin:120px 760px}"
+PAPER_CSS = "#f03-cam,#f03-push,#f10-cam,#f10-push{transform-origin:120px 760px}"
 SCENES = {
     "e1-gancho": (7.0, [f01]),
     "e2-origen": (10.4, [f02, f03], PAPER_CSS),

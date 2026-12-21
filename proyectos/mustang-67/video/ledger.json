@@ -108,7 +108,7 @@
     "dir": 1
    },
    "entry": {
-    "selector": "#f08-push",
+    "selector": "#f08-img",
     "axis": "z",
     "dir": 1,
     "scanRoot": "#f08"
@@ -119,7 +119,7 @@
    "cut": 39.8,
    "technique": "corte en empuje Z+",
    "exit": {
-    "selector": "#f08-push",
+    "selector": "#f08-img",
     "axis": "z",
     "dir": 1
    },
@@ -156,7 +156,7 @@
     "dir": 1
    },
    "entry": {
-    "selector": "#f11-push",
+    "selector": "#f11-img",
     "axis": "z",
     "dir": 1,
     "scanRoot": "#f11"
@@ -167,7 +167,7 @@
    "cut": 53.8,
    "technique": "corte en empuje Z+",
    "exit": {
-    "selector": "#f11-push",
+    "selector": "#f11-img",
     "axis": "z",
     "dir": 1
    },
