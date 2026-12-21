@@ -1,12 +1,214 @@
 {
-  "fps": 30,
-  "note": "Corriente del documental: la cámara siempre empuja hacia adelante (Z+). Cortes secos con ambas cámaras en movimiento; sin fundidos. Fase 3: solo E1–E2.",
-  "seams": [
-    {"id": "f01 → f02", "cut": 7.2, "technique": "corte en empuje Z+",
-     "exit": {"selector": "#f01-img", "axis": "z", "dir": 1},
-     "entry": {"selector": "#f02-img", "axis": "z", "dir": 1, "scanRoot": "#f02"}},
-    {"id": "f02 → f03", "cut": 12.3, "technique": "corte en empuje Z+",
-     "exit": {"selector": "#f02-img", "axis": "z", "dir": 1},
-     "entry": {"selector": "#f03-push", "axis": "z", "dir": 1, "scanRoot": "#f03"}}
-  ]
+ "fps": 30,
+ "note": "Corriente del documental: la cámara siempre empuja hacia adelante (Z+). Cortes secos con ambas cámaras en movimiento; sin fundidos.",
+ "seams": [
+  {
+   "id": "f01 → f02",
+   "cut": 7.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f01-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f02-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f02"
+   }
+  },
+  {
+   "id": "f02 → f03",
+   "cut": 12.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f02-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f03-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f03"
+   }
+  },
+  {
+   "id": "f03 → f04",
+   "cut": 17.4,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f03-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f04-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f04"
+   }
+  },
+  {
+   "id": "f04 → f05",
+   "cut": 23.8,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f04-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f05-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f05"
+   }
+  },
+  {
+   "id": "f05 → f06",
+   "cut": 29.3,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f05-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f06-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f06"
+   }
+  },
+  {
+   "id": "f06 → f07",
+   "cut": 37.3,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f06-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f07-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f07"
+   }
+  },
+  {
+   "id": "f07 → f08",
+   "cut": 39.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f07-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f08-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f08"
+   }
+  },
+  {
+   "id": "f08 → f09",
+   "cut": 39.8,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f08-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f09-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f09"
+   }
+  },
+  {
+   "id": "f09 → f10",
+   "cut": 41.1,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f09-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f10-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f10"
+   }
+  },
+  {
+   "id": "f10 → f11",
+   "cut": 45.3,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f10-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f11-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f11"
+   }
+  },
+  {
+   "id": "f11 → f12",
+   "cut": 53.8,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f11-push",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f12-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f12"
+   }
+  },
+  {
+   "id": "f12 → f13",
+   "cut": 62.1,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f12-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f13-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f13"
+   }
+  },
+  {
+   "id": "f13 → f14",
+   "cut": 66.1,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f13-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f14-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f14"
+   }
+  }
+ ]
 }

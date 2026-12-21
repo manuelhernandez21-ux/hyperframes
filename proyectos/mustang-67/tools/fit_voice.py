@@ -21,10 +21,10 @@ SRC = os.path.join(V, "frases-rafael")
 SR = 44100
 PAUSA = 0.2      # pausa interna máxima (s)
 GAP = 0.15       # separación mínima entre frases (s)
-CUTS = [0, 7.4, 12.45, 18.4, 100]
+CUTS = [0, 7.05, 12.0, 17.4, 23.8, 29.35, 37.3, 41.1, 45.3, 53.85, 62.1, 66.1, 72.2]
 
 # segundo de inicio de cada frase en el guion (frases.json se reescribe; esto no)
-ORIG = dict(m1=0.3, m2=7.55, m3=12.6)
+ORIG = dict(m1=0.3, m2=7.25, m3=12.15, m4=17.6, m5=24.0, m6=29.5, m7=37.5, m8=41.25, m9=45.5, m10=54.05, m11=62.3, m12=66.3)
 
 # inicio mínimo y tempo por frase (lo no listado: su inicio en ORIG y tempo 1)
 PLAN = {}
