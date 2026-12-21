@@ -29,3 +29,21 @@ Si no aparece, el video funciona sin ella: el hueco se cubre con la música.
 ## Clip de video (opcional)
 
 Si encuentras un clip libre (Pexels o Pixabay) de un Mustang clásico en carretera, súbelo y lo uso en E8.
+
+## Pendientes tras la versión final (búsqueda del 21-12-2026)
+
+Para cambiar las dos láminas de papel por fotos reales:
+
+- Convertible 1967:
+  - https://commons.wikimedia.org/wiki/File:1967_Ford_Mustang_Convertible_(16481157135).jpg (CC BY 2.0)
+  - https://commons.wikimedia.org/wiki/File:'67_Ford_Mustang_Convertible_(Orange_Julep).JPG (dominio público)
+  - https://commons.wikimedia.org/wiki/File:1967_Ford_Mustang_GTA_Convertible.jpg (CC BY 2.0)
+- Shelby GT500 1967 original:
+  - https://commons.wikimedia.org/wiki/File:Shelby_Mustang_GT500_1967.jpg (CC BY 2.0, Sicnag)
+  - https://commons.wikimedia.org/wiki/File:1967_Ford_Mustang_Shelby_GT500_White_+_Blue.jpg (Goodwood 2021)
+  - https://commons.wikimedia.org/wiki/File:1967_Shelby_Mustang_GT500_Fastback_(15581357832).jpg (CC BY 2.0)
+  - Categoría completa: https://commons.wikimedia.org/wiki/Category:Shelby_GT500
+
+Sonido de arranque de un V8 (real, con licencia que permita usarlo):
+- Freesound, «VHCL - Engine Turning Over v8»: https://freesound.org/s/169047 (verificar licencia; requiere cuenta)
+- Freesound: https://freesound.org/s/19338 y https://freesound.org/s/62563 (verificar licencia y modelo)
