@@ -5,8 +5,7 @@ Los datos de estas descripciones son los mismos del guion de cada video, con sus
 ## Mustang 1967
 
 ### TikTok
-El Mustang del 67: más ancho, con V8 de bloque grande y una leyenda del cine 🐎🔥
-¿Cuál te quedas: cupé, convertible o fastback? 👇
+El Mustang del 67, el año en que se volvió leyenda 🐎🔥
 
 #mustang #fordmustang #mustang67 #shelby #gt500 #eleanor #autosclasicos #carrosclasicos #musclecar #historia #datoscuriosos #fyp #parati
 
@@ -23,8 +22,7 @@ Sígueme para más historias de autos clásicos.
 ## Águila calva
 
 ### TikTok
-Desde 2024 es oficialmente el ave nacional de EE. UU., y estuvo a punto de desaparecer 🦅
-Su nido récord mide 6 metros de alto. ¿Lo sabías? 👇
+Estuvo a punto de desaparecer y hoy es el ave nacional de EE. UU. 🦅
 
 #aguilacalva #aguila #baldeagle #aves #naturaleza #animales #documental #datoscuriosos #vidasalvaje #fyp #parati
 
