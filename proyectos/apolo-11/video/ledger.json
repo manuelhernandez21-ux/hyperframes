@@ -1,0 +1,70 @@
+{
+ "fps": 30,
+ "note": "Corriente del documental: la cámara siempre empuja hacia adelante (Z+). Cortes secos con ambas cámaras en movimiento; sin fundidos. Fase 3: solo los cortes del tramo de prueba.",
+ "seams": [
+  {
+   "id": "f01 → f02",
+   "cut": 5.9,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f01-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f02-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f02"
+   }
+  },
+  {
+   "id": "f02 → f03",
+   "cut": 9.0,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f02-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f03-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f03"
+   }
+  },
+  {
+   "id": "f03 → f04",
+   "cut": 13.9,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f03-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f04-img",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f04"
+   }
+  },
+  {
+   "id": "f04 → f05",
+   "cut": 16.4,
+   "technique": "corte en empuje Z+",
+   "exit": {
+    "selector": "#f04-img",
+    "axis": "z",
+    "dir": 1
+   },
+   "entry": {
+    "selector": "#f05-push",
+    "axis": "z",
+    "dir": 1,
+    "scanRoot": "#f05"
+   }
+  }
+ ]
+}
