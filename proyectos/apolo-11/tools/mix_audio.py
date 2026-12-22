@@ -40,22 +40,24 @@ def word(w, n=1):
     return hits[n - 1]
 
 
-# ===== EDITA: (efecto, segundo, volumen). Ata cada efecto a la palabra o animación que lo causa.
-# Abajo, los del águila calva como ejemplo.
+# (efecto, segundo, volumen): cada efecto va atado a la palabra o animación que lo causa.
 cues = [
     ("whoosh-cinematic", 0.0, 0.22),
-    ("impact-bass-1", word("vendió") - 0.03, 0.2),          # la barra de ventas crece
-    ("click-soft", word("Chevrolet") - 0.1, 0.30),           # etiqueta del Camaro
-    ("whoosh-short", word("carrocería") + 0.05, 0.26),       # la cota «más ancho» se abre
-    ("click-soft", word("390") - 0.1, 0.30),                 # etiqueta del motor
-    ("impact-bass-2", word("320") - 0.05, 0.2),             # 320 hp
-    ("whoosh-short", 39.0, 0.20), ("whoosh-short", 39.8, 0.20), ("whoosh-short", 41.1, 0.22),  # montaje de versiones
-    ("impact-bass-1", word("GT500") - 0.05, 0.2),
-    ("impact-bass-2", word("355") - 0.05, 0.2),             # 355 hp
-    ("impact-bass-1", word("Eleanor") - 0.05, 0.2),
+    ("whoosh-cinematic", 5.9 - 0.15, 0.20),                  # corte al despegue
+    ("impact-bass-1", word("1969") - 0.1, 0.20),
+    ("click-soft", word("módulo") - 0.2, 0.30),              # etiqueta del Eagle
+    ("impact-bass-2", word("4") - 0.1, 0.20),                # 4 KB
+    ("whoosh-short", word("hilos") - 0.05, 0.20),            # el hilo empieza a tejerse
+    ("click-soft", word("Neil") - 0.05, 0.30),
+    ("click-soft", word("Buzz") - 0.05, 0.30),
+    ("impact-bass-1", word("dos") - 0.1, 0.18),              # 2 h 30 min
+    ("impact-bass-2", word("22") - 0.1, 0.20),               # 21.7 kg
+    ("click-soft", word("like") - 0.1, 0.34),                # botones finales
+    ("click-soft", word("sígueme") - 0.1, 0.34),
+    ("click-soft", word("comparte") - 0.1, 0.34),
 ]
 calls = sorted(glob.glob(os.path.join(A, "llamadas", "*.*")))
-call_cues = list(zip(calls[:1], [0.0], [0.6]))  # arranque real de un V8, si el usuario lo sube
+call_cues = list(zip(calls[:1], [0.0], [0.6]))  # grabación real de la misión, si el usuario la sube
 
 inputs, filt, mixin = [], [], []
 
