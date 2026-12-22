@@ -1,6 +1,6 @@
 ---
 name: documental-informativo-vertical
-description: Produce videos informativos cortos en vertical 9:16 (TikTok, Reels, Shorts) con HyperFrames, en estilo documental realista, sobre cualquier tema. Sirve para naturaleza y animales, historia y personajes, ciencia y espacio, lugares y culturas, inventos y tecnología, salud o curiosidades. Usa fotos reales o de archivo con movimiento de cámara, narración en español latino (voz Kokoro es-419), subtítulos palabra por palabra, etiquetas, mapas, líneas de tiempo, barras y citas, música orquestal original, ambiente, sonidos reales y pantalla final «Sígueme para más / Comparte». Trabaja en 6 fases con aprobación del usuario entre una y otra. Úsala siempre que pidan un video explicativo, documental, reel informativo o de datos curiosos sobre cualquier tema, o «otro video como el del águila calva», aunque no nombren la skill.
+description: Produce videos informativos cortos en vertical 9:16 (TikTok, Reels, Shorts) con HyperFrames, en estilo documental realista, sobre cualquier tema. Sirve para naturaleza y animales, historia y personajes, ciencia y espacio, lugares y culturas, inventos y tecnología, salud o curiosidades. Usa fotos reales o de archivo con movimiento de cámara, narración en español latino (voz Kokoro es-419), subtítulos palabra por palabra, etiquetas, mapas, líneas de tiempo, barras y citas, música orquestal original, ambiente, sonidos reales y pantalla final con botones «Like / Sígueme / Comparte». Trabaja en 6 fases con aprobación del usuario entre una y otra. Úsala siempre que pidan un video explicativo, documental, reel informativo o de datos curiosos sobre cualquier tema, o «otro video como el del águila calva», aunque no nombren la skill.
 ---
 
 # Documental informativo vertical (estilo «Águila calva»)
@@ -19,7 +19,7 @@ Habla con el usuario en español. Antes de escribir composiciones, carga la skil
 | Voz | Kokoro `ef_dora` con fonemas `es-419` (seseo), tono 0.89 y tempo 0.95 («Dora grave»), salvo que el usuario elija otra |
 | Texto | subtítulos palabra por palabra (la palabra dicha en amarillo) y rótulos breves que llegan con la palabra exacta |
 | Audio | narración + música orquestal original + ambiente del tema + efectos discretos + sonidos **reales** del tema (animal, archivo histórico, NASA…), mezclado con ducking |
-| Cierre | pantalla «Sígueme / para más» con botones Seguir y Compartir (foto protagonista del tema), ~3 s de aire y fundido a negro |
+| Cierre | tres botones apilados y centrados: «Like» (ámbar), «Sígueme» y «Comparte» (blancos), sobre la foto protagonista; cada uno aparece con su palabra en la voz («Dale like, sígueme y comparte»), ~3 s de aire y fundido a negro. Usa `end_card_stack()` |
 | Extras | máster de alta calidad + copia ligera (<70 MB) para subir desde el móvil |
 
 ## Reglas que no se negocian (y por qué)
@@ -74,7 +74,7 @@ Habla con el usuario en español. Antes de escribir composiciones, carga la skil
 - Verifica: decodifica completo, comprueba duración ≥ 60 s, 1080×1920, sonoridad, y compara un fotograma entre las dos versiones.
 - Envía ambos archivos.
 
-La pantalla final «Sígueme / Comparte» va incluida desde la Fase 4 como escena E9 (ver abajo). Si el usuario la pide más tarde, añádela como en `references/ejemplo-aguila-calva.md` § «Pantalla final añadida».
+La pantalla final con los botones Like / Sígueme / Comparte (`end_card_stack()`) va incluida desde la Fase 4 como escena E9 (ver abajo). Si el usuario la pide más tarde, añádela como en `references/ejemplo-aguila-calva.md` § «Pantalla final añadida».
 
 ## Estructura del proyecto
 
@@ -97,7 +97,7 @@ proyectos/<tema>/
 
 | Script | Qué hace |
 |---|---|
-| `scene_kit.py` | Helpers de escenas: fotos, `cam()`, `rise/wipe/pop/draw_line/counter/draw_label`, `label()`, `block()`, `bar_row/bar_in`, `timeline/timeline_in`, `quote()`, `end_card_shot()`, `write_scenes()` |
+| `scene_kit.py` | Helpers de escenas: fotos, `cam()`, `rise/wipe/pop/draw_line/counter/draw_label`, `label()`, `block()`, `bar_row/bar_in`, `timeline/timeline_in`, `quote()`, `end_card_stack()` (pantalla final actual), `end_card_shot()` (la antigua), `write_scenes()` |
 | `ejemplo_escenas_aguila.py` | Las 9 escenas reales del águila calva hechas con el kit. Es la mejor referencia de cómo escribir una tabla de tomas |
 | `prep_clips.py` | Clips de video: recorte vertical 1080×1920, tramo, cámara lenta, franja con aire para títulos, color y cuadro congelado, sin sonido (lee `video/assets/video/clips.json`) |
 | `tts_es419.py` | Frases (una por línea) a WAV en es-419 con tono y tempo |

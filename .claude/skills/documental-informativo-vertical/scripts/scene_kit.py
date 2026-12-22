@@ -10,7 +10,8 @@ Piezas:
 - rise / wipe / pop / draw_line / counter / draw_label: revelados en la palabra exacta de la voz.
 - label(), block(): rótulos con línea guía y bloques de texto.
 - bar_row/bar_in, timeline/timeline_in, quote: barras proporcionales, línea de tiempo vertical y citas.
-- end_card_shot(): pantalla final «Sígueme para más» + botones Seguir / Compartir + fundido.
+- end_card_stack(): pantalla final con botones apilados Like / Sígueme / Comparte + fundido (estilo actual).
+- end_card_shot(): pantalla final antigua «Sígueme para más» + botones Seguir / Compartir.
 - scene_file(), write_scenes(): escriben compositions/<escena>.html.
 Ejemplo completo (9 escenas, 26 tomas): ejemplo_escenas_aguila.py.
 """
@@ -407,6 +408,43 @@ def end_card_shot(sid, photo, host, dur=7.0, line1="Sígueme", line2="para más"
         f'tl.to("#{sid}-fade",{{opacity:1,duration:{fade},ease:"power1.in"}},{dur - fade:.2f});',
     ])
     return shot, PILL_CSS
+
+
+# ---------------------------------------------------------------- pantalla final con botones apilados
+STACK_CSS = (".btn{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;"
+             "justify-content:center;border-radius:60px;font-family:'Inter',sans-serif;font-weight:800;"
+             "color:#1F1A14;box-shadow:0 6px 24px rgba(0,0,0,.35)}"
+             ".btn-like{width:600px;height:116px;font-size:52px;background:#F2B15A}"
+             ".btn-w{width:556px;height:104px;font-size:48px;background:#fff}"
+             ".scrim{position:absolute;left:0;right:0;top:420px;height:860px;"
+             "background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%)}")
+
+
+def end_card_stack(sid, photo, host, dur=6.0, title=None, words=("like", "sígueme", "comparte"), fade=1.3):
+    """Toma final con tres botones apilados y centrados: «Like» (ámbar), «Sígueme» y «Comparte» (blancos).
+    Cada botón aparece cuando la voz dice su palabra (frase tipo «Dale like, sígueme y comparte»).
+    `title`: rótulo opcional arriba de los botones. Devuelve (toma, css_extra)."""
+    w1, w2, w3 = (word_after(w, host, host) for w in words)
+    over = ['<div class="scrim"></div>']
+    if title:
+        over.append(block(sid, 1, title, top=560, left=0, width=W, cls="title",
+                          extra="text-align:center;color:#F2B705;font-size:96px"))
+    over += [
+        f'<div id="{sid}-b1" class="btn btn-like" style="top:720px">Like</div>',
+        f'<div id="{sid}-b2" class="btn btn-w" style="top:862px">Sígueme</div>',
+        f'<div id="{sid}-b3" class="btn btn-w" style="top:992px">Comparte</div>',
+        f'<div id="{sid}-fade" class="dim"></div>',
+    ]
+    anim = [cam(sid, 0, dur, 1.0, 1.08, exit=False)]
+    if title:
+        anim.append(rise(f"#{sid}-t1", max(0.1, w1 - 0.5)))
+    anim += [
+        f'tl.from("#{sid}-b1",{{scale:0.6,autoAlpha:0,duration:0.35,ease:"back.out(1.6)"}},{w1 - 0.1:.3f});',
+        f'tl.from("#{sid}-b2",{{scale:0.6,autoAlpha:0,duration:0.35,ease:"back.out(1.6)"}},{w2 - 0.1:.3f});',
+        f'tl.from("#{sid}-b3",{{scale:0.6,autoAlpha:0,duration:0.35,ease:"back.out(1.6)"}},{w3 - 0.1:.3f});',
+        f'tl.to("#{sid}-fade",{{opacity:1,duration:{fade},ease:"power1.in"}},{dur - fade:.2f});',
+    ]
+    return dict(id=sid, start=0, dur=dur, photo=photo, shade_top=True, over=over, anim=anim), STACK_CSS
 
 
 # ---------------------------------------------------------------- escribir

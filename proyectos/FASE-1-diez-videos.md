@@ -258,7 +258,7 @@ Cuando apruebes un guion, empiezo la Fase 2 de ese video: busco las fotos, te do
 - **E2:** Es la misión Apolo 11.
 - **E3:** El 20 de julio de 1969, el módulo Eagle se posó en el Mar de la Tranquilidad.
 - **E4:** A bordo, la computadora de guiado tenía unos 4 kilobytes de memoria para trabajar.
-- **E5:** Su programa estaba tejido a mano, con hilos de cobre que pasaban por pequeños anillos magnéticos.
+- **E5:** Su programa estaba tejido a mano: hilos que pasaban por dentro o por fuera de pequeños anillos magnéticos.
 - **E6:** Neil Armstrong y Buzz Aldrin caminaron unas dos horas y media sobre la Luna,
 - **E7:** y trajeron casi 22 kilos de rocas y polvo lunar.
 - **E8:** Todo con menos memoria que una foto de tu celular.
