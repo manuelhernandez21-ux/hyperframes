@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Escenas del documental «Apolo 11» (compositions/*.html) hechas con scene_kit.
 
-Fase 3: E1–E3 animadas con la voz real (palabras.json); E4–E8 siguen posadas hasta la Fase 4.
+Todas las escenas animadas con los tiempos de la voz real (palabras.json).
 Uso: python3 tools/gen_scenes.py  (desde proyectos/apolo-11)
 """
 import os
@@ -83,7 +83,7 @@ f03 = dict(id="f03", start=0, dur=4.9, photo=P["p03"], shade_top=True, over=[
     cam("f03", 0, 4.9, 1.0, 1.08),
     rise("#f03-t1", at("20", "e3", -0.1)),
     pop("#f03-t2", at("1969", "e3", -0.1)),
-    draw_label("f03", 1, at("Eagle", "e3", -0.1)),
+    draw_label("f03", 1, at("módulo", "e3", -0.25)),
 ])
 f04 = dict(id="f04", start=4.9, dur=2.5, photo=P["p04"], shade_top=True, over=[
     block("f04", 1, "MAR DE LA<br>TRANQUILIDAD", top=300, cls="title"),
@@ -92,48 +92,79 @@ f04 = dict(id="f04", start=4.9, dur=2.5, photo=P["p04"], shade_top=True, over=[
     rise("#f04-t1", at("Mar", "e3", -0.1)),
 ])
 
-# ---------------------------------------------------------------- E4 la computadora (lámina; foto del DSKY pendiente)
+# ---------------------------------------------------------------- E4 la computadora (lámina)
 f05 = dict(id="f05", start=0, dur=6.6, paper=True, over=[
     block("f05", 1, "COMPUTADORA<br>DE GUIADO", top=320, cls="title ink"),
     block("f05", 2, '≈4 <span style="font-size:110px">KB</span>', top=620, cls="big",
           extra="color:#1F1A14;text-shadow:none;font-size:240px"),
     block("f05", 3, "de memoria para trabajar", top=900, cls="kick ink", extra="font-size:46px"),
-    block("f05", 4, "2,048 palabras · NASA, «Computers in Spaceflight»", top=1000, cls="note ink"),
+    block("f05", 4, "2,048 palabras · NASA, «Computers in Spaceflight»", top=1000, width=690, cls="note ink"),
 ], anim=[
-    cam("f05", 0, 6.6, 1.0, 1.05),  # Fase 3: solo cámara (para el corte de entrada); revelados en la Fase 4
+    cam("f05", 0, 6.6, 1.0, 1.05),
+    rise("#f05-t1", at("computadora", "e4", -0.1)),
+    pop("#f05-t2", at("4", "e4", -0.1)),
+    rise("#f05-t3", at("memoria", "e4", -0.1)),
+    rise("#f05-t4", at("memoria", "e4", 0.2), dist=16),
 ])
 
 # ---------------------------------------------------------------- E5 memoria tejida (lámina con diagrama)
+BITS = [1, 0, 1, 1, 0]
+RX = [165 + i * 138 for i in range(len(BITS))]
 ROPE = ['<svg id="f06-rope" class="diag rope" viewBox="0 0 1080 1920" width="1080" height="1920">']
-for i, bit in enumerate([1, 0, 1, 1, 0]):
-    x = 200 + i * 170
-    ROPE.append(f'<circle cx="{x}" cy="820" r="56"/>')
-    ROPE.append(f'<text x="{x}" y="1000">{bit}</text>')
-d = "M120 820"
-for i, bit in enumerate([1, 0, 1, 1, 0]):
-    x = 200 + i * 170
-    d += f" L{x - 56} 820 L{x + 56} 820" if bit else f" L{x - 85} 820 Q{x} 720 {x + 85} 820"
-d += " L960 820"
-ROPE.append(f'<path d="{d}"/></svg>')
+d = "M100 820"
+for i, (x, bit) in enumerate(zip(RX, BITS)):
+    ROPE.append(f'<circle id="f06-r{i}" cx="{x}" cy="820" r="44"/>')
+    ROPE.append(f'<text id="f06-b{i}" x="{x}" y="960">{bit}</text>')
+    # 1: el hilo cruza por dentro del anillo; 0: lo rodea por fuera (pico en y=740, el anillo acaba en 776)
+    d += f" L{x + 70} 820" if bit else f" L{x - 70} 820 C{x - 40} 713 {x + 40} 713 {x + 70} 820"
+ROPE.append(f'<path id="f06-hilo" pathLength="1000" d="{d}"/></svg>')
+_h0 = at("hilos", "e5", -0.05)
+_hd = at("anillos", "e5") - _h0
 f06 = dict(id="f06", start=0, dur=8.0, paper=True, over=[
     block("f06", 1, "PROGRAMA<br>TEJIDO A MANO", top=320, cls="title ink"),
     "".join(ROPE),
-    block("f06", 2, "El hilo pasa por dentro del anillo: 1 · por fuera: 0", top=1080, cls="note ink"),
+    block("f06", 2, "Por dentro del anillo: 1", top=1010, cls="kick ink"),
+    block("f06", 3, "Por fuera: 0", top=1070, cls="kick ink"),
+    block("f06", 4, "NASA, «Computers in Spaceflight»", top=1150, width=690, cls="note ink"),
+], anim=[
+    cam("f06", 0, 8.0, 1.0, 1.05),
+    rise("#f06-t1", at("programa", "e5", -0.1)),
+    *[f'tl.from("#f06-r{i}",{{scale:0,transformOrigin:"50% 50%",duration:0.35,ease:"back.out(1.6)"}},'
+      f'{at("tejido", "e5", -0.1) + i * 0.09:.3f});' for i in range(len(BITS))],
+    f'tl.fromTo("#f06-hilo",{{strokeDasharray:"1000 1010",strokeDashoffset:1004}},'
+    f'{{strokeDashoffset:0,duration:{_hd:.3f},ease:"none"}},{_h0:.3f});',
+    *[f'tl.from("#f06-b{i}",{{autoAlpha:0,duration:0.25,ease:"power2.out"}},'
+      f'{_h0 + _hd * (x + 60 - 100) / (RX[-1] + 70 - 100):.3f});' for i, x in enumerate(RX)],
+    rise("#f06-t2", at("dentro", "e5", -0.1)),
+    rise("#f06-t3", at("fuera", "e5", -0.1)),
+    rise("#f06-t4", at("magnéticos", "e5", 0.1), dist=16),
 ])
 
 # ---------------------------------------------------------------- E6 caminata
-f07 = dict(id="f07", start=0, dur=2.6, photo=P["p09"], shade_top=True, over=[
+f07 = dict(id="f07", start=0, dur=2.9, photo=P["p09"], shade_top=True, over=[
     block("f07", 1, "LA TRIPULACIÓN", top=300, cls="kick"),
     label("f07", 1, pt(P["p09"], 0.2, 0.32), (150, 520), "ARMSTRONG", align="left"),
     label("f07", 2, pt(P["p09"], 0.8, 0.33), (930, 600), "ALDRIN", align="right"),
+], anim=[
+    cam("f07", 0, 2.9, 1.0, 1.05),
+    rise("#f07-t1", 0.12),
+    draw_label("f07", 1, at("Neil", "e6", -0.1)),
+    draw_label("f07", 2, at("Buzz", "e6", -0.1)),
 ])
-f08 = dict(id="f08", start=2.6, dur=2.8, photo=P["p05"], shade_top=True, over=[
+f08 = dict(id="f08", start=2.9, dur=2.4, photo=P["p05"], shade_top=True, over=[
     block("f08", 1, '≈2 <span style="font-size:90px">H</span> 30 <span style="font-size:90px">MIN</span>', top=300, cls="big",
           extra="font-size:170px;white-space:nowrap"),
-    block("f08", 2, "caminando sobre la Luna", top=520, cls="kick"),
+    block("f08", 2, "caminando sobre la Luna", top=488, cls="kick"),
+], anim=[
+    cam("f08", 2.9, 2.4, 1.0, 1.05),
+    pop("#f08-t1", at("dos", "e6", -0.1)),
+    rise("#f08-t2", at("media", "e6", -0.05)),
 ])
-f09 = dict(id="f09", start=5.4, dur=1.6, photo=P["p06"], shade_top=True, over=[
+f09 = dict(id="f09", start=5.3, dur=1.7, photo=P["p06"], shade_top=True, over=[
     block("f09", 1, "UNA HUELLA", top=300, cls="title xl"),
+], anim=[
+    cam("f09", 5.3, 1.7, 1.0, 1.04),
+    rise("#f09-t1", 5.4, dur=0.3),
 ])
 
 # ---------------------------------------------------------------- E7 muestras
@@ -141,15 +172,29 @@ f10 = dict(id="f10", start=0, dur=5.2, photo=P["p07"], shade_top=True, over=[
     block("f10", 1, '21.7 <span style="font-size:90px">kg</span>', top=300, cls="big", extra="font-size:200px"),
     block("f10", 2, "de rocas y suelo lunar", top=530, cls="kick"),
     block("f10", 3, "Llegada de las muestras a Houston, 1969", top=600, cls="note"),
+], anim=[
+    cam("f10", 0, 5.2, 1.0, 1.08),
+    pop("#f10-t1", at("22", "e7", -0.1)),
+    rise("#f10-t2", at("kilos", "e7", -0.1)),
+    rise("#f10-t3", at("rocas", "e7", -0.4), dist=16),
 ])
 
 # ---------------------------------------------------------------- E8 remate y cierre
-f11 = dict(id="f11", start=0, dur=4.8, photo=P["p08"], shade_top=True, over=[
-    block("f11", 1, "MENOS MEMORIA<br>QUE UNA FOTO<br>DE TU CELULAR", top=300, cls="title"),
+f11 = dict(id="f11", start=0, dur=4.7, photo=P["p08"], shade_top=True, over=[
+    block("f11", 1, "MENOS MEMORIA", top=300, cls="title", extra="font-size:70px"),
+    block("f11", 2, "QUE UNA FOTO<br>DE TU CELULAR", top=376, cls="title", extra="font-size:70px"),
+], anim=[
+    cam("f11", 0, 4.7, 1.0, 1.07),
+    rise("#f11-t1", at("menos", "e8", -0.1)),
+    rise("#f11-t2", at("foto", "e8", -0.1)),
 ])
-f12 = dict(id="f12", start=4.8, dur=4.6, photo=P["p10"], shade_top=True, over=[
-    block("f12", 1, '<span style="display:block">EL SALTO MÁS GRANDE</span><span class="acc" style="display:block">LA COMPUTADORA MÁS PEQUEÑA</span>',
-          top=300, cls="title", extra="font-size:62px"),
+f12 = dict(id="f12", start=4.7, dur=4.7, photo=P["p10"], shade_top=True, over=[
+    block("f12", 1, "EL SALTO MÁS GRANDE", top=300, cls="title", extra="font-size:62px"),
+    block("f12", 2, "LA COMPUTADORA MÁS PEQUEÑA", top=376, cls="title acc", extra="font-size:54px;white-space:nowrap;color:#F2B705"),
+], anim=[
+    cam("f12", 4.7, 4.7, 1.0, 1.07),
+    rise("#f12-t1", at("salto", "e8", 0.02)),
+    rise("#f12-t2", at("computadora", "e8", -0.1)),
 ])
 
 # ---------------------------------------------------------------- E9 final
